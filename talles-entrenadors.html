@@ -13,9 +13,9 @@
   <header><img class="logo" src="assets/santpep-logo.png" alt="Escut CB Sant Josep"><div><h1><span>CB Sant Josep de Badalona</span>Talles de roba d'entrenament</h1><p>Entrenadors/es i ajudants · Temporada 2026-27</p></div></header>
   <main>
     <section class="panel">
-      <h2>Indica les teves talles</h2>
-      <p class="intro">Necessitem la talla de samarreta de cotó i de pantaló curt d'entrenament. Pots tornar a enviar el formulari per corregir-les: se substituirà la teva resposta anterior.</p>
-      <form id="sizes-form" class="form">
+      <h2>Recollida de talles tancada</h2>
+      <p class="intro">El termini per enviar les talles de samarreta de cotó i pantaló curt d'entrenament ha finalitzat.</p>
+      <div class="form" hidden>
         <div class="grid">
           <div class="field full"><label for="name">Nom i cognoms <span class="required">*</span></label><input id="name" name="name" autocomplete="name" required placeholder="Ex.: Anna Garcia" maxlength="100"></div>
           <div class="field"><label for="role">Funció <span class="required">*</span></label><select id="role" name="role" required><option value="">Selecciona…</option><option>Entrenador/a</option><option>Preparador físic</option><option>Entrenador/a ajudant</option></select></div>
@@ -28,16 +28,8 @@
         <p class="hint">Les dades s’utilitzaran únicament per preparar la comanda de roba del club.</p>
         <button id="submit" class="button" type="submit">Enviar talles</button>
         <p id="status" class="status" role="status" aria-live="polite"></p>
-      </form>
+      </div>
     </section>
   </main>
-  <script>
-    const DB_URL='https://coord-fa09e-default-rtdb.europe-west1.firebasedatabase.app';
-    const PATH='christmasTrainingSchedule/season-26-27/coachClothingSizes';
-    const form=document.getElementById('sizes-form'),submit=document.getElementById('submit'),status=document.getElementById('status');
-    const normalize=value=>String(value||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-    const setStatus=(text,type='')=>{status.textContent=text;status.className='status '+type};
-    form.addEventListener('submit',async event=>{event.preventDefault();if(!form.reportValidity())return;const name=form.name.value.trim(),key=normalize(name);if(!key){setStatus('Indica un nom vàlid.','error');return}const payload={name,role:form.role.value,teams:form.teams.value.trim(),cottonTshirtSize:form.tshirt.value,trainingShortsSize:form.shorts.value,submittedAt:new Date().toISOString()};submit.disabled=true;setStatus('Desant les talles…');try{const response=await fetch(DB_URL+'/'+PATH+'/'+encodeURIComponent(key)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!response.ok)throw new Error('HTTP '+response.status);setStatus('Gràcies! Les teves talles s’han desat correctament.','ok')}catch(error){console.error(error);setStatus('No s’han pogut desar les talles. Torna-ho a provar en uns instants.','error')}finally{submit.disabled=false}});
-  </script>
 </body>
 </html>

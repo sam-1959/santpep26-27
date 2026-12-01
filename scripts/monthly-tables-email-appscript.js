@@ -8,10 +8,10 @@
 // 4. Opcionalment, executa `provarEnviamentMensualTaules()` per enviar una
 //    prova real del mes anterior als destinataris configurats.
 //
-// El trigger es comprova cada dia a les 09:10 (Europe/Madrid). Si l'1 cau de
-// dimarts a divendres, envia el dilluns anterior; si cau en dilluns, s'envia
-// el mateix dia; i si cau en cap de setmana, el dilluns següent. Sempre inclou
-// les taules del mes que es tanca. ScriptProperties evita un segon enviament.
+// El trigger es comprova cada dia a les 09:10 (Europe/Madrid). Envia l'1 de
+// cada mes si és laborable; si l'1 és dissabte o diumenge, envia el dilluns
+// següent. Sempre inclou les taules del mes ja tancat. ScriptProperties evita
+// un segon enviament del mateix període.
 
 var FIREBASE_DB_URL = "https://coord-fa09e-default-rtdb.europe-west1.firebasedatabase.app";
 var SEASON = "season-26-27";
@@ -51,7 +51,7 @@ function enviarTaulesMensualsProgramat() {
   if (!esDiaEnviamentMensualTaules(now)) {
     return { status:"skipped_not_scheduled_day", date:localIsoDate(now) };
   }
-  return enviarTaulesMensuals({ now:now, monthKey:monthKeyEnviamentProgramat(now) });
+  return enviarTaulesMensuals({ now:now });
 }
 
 function provarEnviamentMensualTaules() {
@@ -62,40 +62,15 @@ function esDiaEnviamentMensualTaules(date) {
   var parts = localIsoDate(date || new Date()).split("-").map(Number);
   var day = parts[2];
   var weekday = new Date(Date.UTC(parts[0], parts[1] - 1, day)).getUTCDay();
-  // Si l'1 és dilluns, s'envia el mateix dilluns.
-  if (day === 1 && weekday === 1) return true;
-  // Si l'1 és de dimarts a divendres, s'envia el dilluns anterior.
-  if (weekday === 1) {
-    for (var offset = 1; offset <= 4; offset++) {
-      var next = new Date(Date.UTC(parts[0], parts[1] - 1, day + offset));
-      if (next.getUTCDate() === 1 && next.getUTCDay() >= 2 && next.getUTCDay() <= 5) return true;
-    }
-  }
+  if (day === 1 && weekday !== 0 && weekday !== 6) return true;
   // Si l'1 és dissabte, s'envia dilluns 3; si és diumenge, dilluns 2.
   return weekday === 1 && day <= 3;
-}
-
-function monthKeyEnviamentProgramat(date) {
-  var parts = localIsoDate(date || new Date()).split("-").map(Number);
-  var day = parts[2];
-  var weekday = new Date(Date.UTC(parts[0], parts[1] - 1, day)).getUTCDay();
-  // Dilluns previ a un dia 1 de dimarts a divendres: el mes a resumir és
-  // el mes del mateix dilluns, encara que l'1 sigui l'endemà o més endavant.
-  if (weekday === 1) {
-    for (var offset = 1; offset <= 4; offset++) {
-      var next = new Date(Date.UTC(parts[0], parts[1] - 1, day + offset));
-      if (next.getUTCDate() === 1 && next.getUTCDay() >= 2 && next.getUTCDay() <= 5) {
-        return parts[0] + "-" + String(parts[1]).padStart(2, "0");
-      }
-    }
-  }
-  return previousMonthKey(date || new Date());
 }
 
 function enviarTaulesMensuals(options) {
   options = options || {};
   var now = options.now || new Date();
-  var monthKey = options.monthKey || previousMonthKey(now);
+  var monthKey = previousMonthKey(now);
   var stateKey = STATE_PREFIX + monthKey;
   var properties = PropertiesService.getScriptProperties();
   if (!options.force && properties.getProperty(stateKey)) {

@@ -23,6 +23,10 @@ var CC_RECIPIENTS = ["dtecnic@cbsantjosep.cat"];
 var PLANNING_URL = "https://sam-1959.github.io/santpep26-27/taules-planificacio.html";
 var STATE_PREFIX = "monthlyTablesEmail:";
 var TABLE_COST = 10;
+var SPECIAL_MONTHLY_SENDS = {
+  // L'última taula de desembre és el dia 19; s'avança el resum al dilluns 21.
+  "2026-12": "2026-12-21"
+};
 
 function crearTriggerEnviamentMensualTaules() {
   eliminarTriggersEnviamentMensualTaules();
@@ -59,23 +63,34 @@ function provarEnviamentMensualTaules() {
 }
 
 function esDiaEnviamentMensualTaules(date) {
-  var parts = localIsoDate(date || new Date()).split("-").map(Number);
+  var isoDate = localIsoDate(date || new Date());
+  var specialMonth = specialMonthForSendDate(isoDate);
+  if (specialMonth) return true;
+  var parts = isoDate.split("-").map(Number);
   var day = parts[2];
   var weekday = new Date(Date.UTC(parts[0], parts[1] - 1, day)).getUTCDay();
   // Si l'1 és dilluns, s'envia el mateix dilluns.
-  if (day === 1 && weekday === 1) return true;
+  if (day === 1 && weekday === 1) return !SPECIAL_MONTHLY_SENDS[previousMonthKey(date || new Date())];
   // Si l'1 és de dimarts a divendres, s'envia el dilluns anterior.
   if (weekday === 1) {
     for (var offset = 1; offset <= 4; offset++) {
       var next = new Date(Date.UTC(parts[0], parts[1] - 1, day + offset));
-      if (next.getUTCDate() === 1 && next.getUTCDay() >= 2 && next.getUTCDay() <= 5) return true;
+      if (next.getUTCDate() === 1 && next.getUTCDay() >= 2 && next.getUTCDay() <= 5) return !SPECIAL_MONTHLY_SENDS[parts[0] + "-" + String(parts[1]).padStart(2, "0")];
     }
   }
   // Si l'1 és dissabte, s'envia dilluns 3; si és diumenge, dilluns 2.
-  return weekday === 1 && day <= 3;
+  return weekday === 1 && day <= 3 && !SPECIAL_MONTHLY_SENDS[previousMonthKey(date || new Date())];
+}
+
+function specialMonthForSendDate(isoDate) {
+  return Object.keys(SPECIAL_MONTHLY_SENDS).find(function(monthKey) {
+    return SPECIAL_MONTHLY_SENDS[monthKey] === isoDate;
+  }) || "";
 }
 
 function monthKeyEnviamentProgramat(date) {
+  var specialMonth = specialMonthForSendDate(localIsoDate(date || new Date()));
+  if (specialMonth) return specialMonth;
   var parts = localIsoDate(date || new Date()).split("-").map(Number);
   var day = parts[2];
   var weekday = new Date(Date.UTC(parts[0], parts[1] - 1, day)).getUTCDay();

@@ -189,6 +189,8 @@
     const FIREBASE_DB_URL = "https://coord-fa09e-default-rtdb.europe-west1.firebasedatabase.app";
     const JBF_GAMES_PATH = "fourFactorsGames/jbf-1er-any-pref";
     const JBF_TEAM_KEY = "lgf1vqte4cb7";
+    // Actes d'entrenament, pretemporada o amistós: no formen part de la ratxa de lliga.
+    const JBF_NON_LEAGUE_DATES = new Set(["2026-08-29", "2026-08-30", "2026-09-19"]);
 
     function normalizedText(value){
       return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
@@ -215,7 +217,7 @@
         const meta = game.meta || {};
         const team = game.teams && game.teams.team || {};
         const opponent = game.teams && game.teams.opp || {};
-        return meta.category === "1er Any Pref." && meta.date && Number.isFinite(Number(team.score)) && Number.isFinite(Number(opponent.score));
+        return meta.category === "1er Any Pref." && meta.date && !JBF_NON_LEAGUE_DATES.has(meta.date) && Number.isFinite(Number(team.score)) && Number.isFinite(Number(opponent.score));
       }).sort((a, b) => String(b.updatedAt || b.savedAt || "").localeCompare(String(a.updatedAt || a.savedAt || ""))).forEach(game => {
         const meta = game.meta || {};
         const opponent = game.teams && game.teams.opp || {};

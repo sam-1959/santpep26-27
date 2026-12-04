@@ -81,7 +81,7 @@
     const entryBody = document.getElementById('entryBody'), entryFoot = document.getElementById('entryFoot');
     const statusEl = document.getElementById('status'), saveButton = document.getElementById('saveButton'), historyEl = document.getElementById('history');
     let entries = [], editingId = '', summaryScope = 'week';
-    const DEFAULT_EXCLUDED_PLAYERS = new Set(['Núria Navarrete']);
+    const DEFAULT_EXCLUDED_PLAYERS = new Set(['Martina Guaita']);
     const REMOVED_PLAYERS = new Set(['Noa Ambel']);
     const numberSort = value => Number(String(value || '').replace(/\D/g,'')) || 999;
     const safeKey = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase();

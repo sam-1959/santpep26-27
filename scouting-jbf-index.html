@@ -47,6 +47,7 @@
     .streak-dot { width:13px; height:13px; border-radius:50%; background:#b6d600; box-shadow:inset 0 0 0 1px rgba(0,0,0,.04); }
     .streak-dot.loss { background:#fa163a; }
     .streak-dot.draw { background:#f2b632; }
+    .streak-dot.postponed { background:#9a9aa1; }
     .go { margin-left:auto; color:var(--brand); font-size:.86rem; font-weight:900; white-space:nowrap; }
     .empty { padding:18px; border:1px dashed #cfc4da; border-radius:var(--radius); color:var(--muted); background:rgba(255,255,255,.55); font-size:.87rem; }
     footer { padding:20px; color:var(--muted); font-size:.75rem; text-align:center; }
@@ -194,7 +195,8 @@
     // Ratxes confirmades manualment quan les actes inicials no reflecteixen el calendari de competició.
     const JBF_STREAK_OVERRIDES = {
       "2026-09-27": ["loss", "win", "loss"],
-      "2026-10-04": ["loss", "win", "loss"]
+      "2026-10-04": ["loss", "win", "loss"],
+      "2026-10-10": ["loss", "win", "loss", "postponed", "loss"]
     };
 
     function normalizedText(value){
@@ -250,7 +252,7 @@
         return game.meta.date + ": JBF " + team.score + "–" + opponent.score + " " + opponent.name;
       }).join(" · ");
       streak.innerHTML = '<span class="streak-label">Ratxa</span>' + outcomes.map(state => {
-        const label = state === "win" ? "Victòria" : state === "loss" ? "Derrota" : "Empat";
+        const label = state === "win" ? "Victòria" : state === "loss" ? "Derrota" : state === "postponed" ? "Partit ajornat" : "Empat";
         return '<span class="streak-dot ' + (state === "win" ? "" : state) + '" aria-label="' + label + '" title="' + label + '"></span>';
       }).join("");
       const result = card.querySelector(".result");

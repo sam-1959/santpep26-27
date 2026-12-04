@@ -42,6 +42,11 @@
     .result.draw { color:#6c4800; background:#fff8d8; border-color:#eed56c; }
     .result.pending { color:var(--muted); background:#faf8fd; }
     .result.postponed { color:#765300; background:#fff4c6; border-color:#e8c85b; }
+    .streak { display:flex; align-items:center; gap:5px; margin-top:9px; color:var(--muted); font-size:.7rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; }
+    .streak-label { margin-right:2px; }
+    .streak-dot { width:13px; height:13px; border-radius:50%; background:#b6d600; box-shadow:inset 0 0 0 1px rgba(0,0,0,.04); }
+    .streak-dot.loss { background:#fa163a; }
+    .streak-dot.draw { background:#f2b632; }
     .go { margin-left:auto; color:var(--brand); font-size:.86rem; font-weight:900; white-space:nowrap; }
     .empty { padding:18px; border:1px dashed #cfc4da; border-radius:var(--radius); color:var(--muted); background:rgba(255,255,255,.55); font-size:.87rem; }
     footer { padding:20px; color:var(--muted); font-size:.75rem; text-align:center; }
@@ -204,6 +209,44 @@
       result.textContent = opponentName + " " + opponentScore + " – " + teamScore + " JBF · " + status;
     }
 
+    function completedJbfGames(games){
+      const byMatch = new Map();
+      games.filter(game => {
+        const meta = game.meta || {};
+        const team = game.teams && game.teams.team || {};
+        const opponent = game.teams && game.teams.opp || {};
+        return meta.category === "1er Any Pref." && meta.date && Number.isFinite(Number(team.score)) && Number.isFinite(Number(opponent.score));
+      }).sort((a, b) => String(b.updatedAt || b.savedAt || "").localeCompare(String(a.updatedAt || a.savedAt || ""))).forEach(game => {
+        const meta = game.meta || {};
+        const opponent = game.teams && game.teams.opp || {};
+        const key = meta.date + "|" + normalizedText(opponent.name);
+        if(!byMatch.has(key)) byMatch.set(key, game);
+      });
+      return Array.from(byMatch.values()).sort((a, b) => String(a.meta.date).localeCompare(String(b.meta.date)));
+    }
+
+    function renderStreak(card, games){
+      const date = card.dataset.scoutingDate;
+      const priorGames = games.filter(game => String(game.meta.date) <= date).slice(-5);
+      if(!date || !priorGames.length) return;
+      card.querySelector(".streak")?.remove();
+      const streak = document.createElement("span");
+      streak.className = "streak";
+      streak.setAttribute("aria-label", "Ratxa dels últims " + priorGames.length + " partits");
+      streak.title = priorGames.map(game => {
+        const team = game.teams.team, opponent = game.teams.opp;
+        return game.meta.date + ": JBF " + team.score + "–" + opponent.score + " " + opponent.name;
+      }).join(" · ");
+      streak.innerHTML = '<span class="streak-label">Ratxa</span>' + priorGames.map(game => {
+        const teamScore = Number(game.teams.team.score), opponentScore = Number(game.teams.opp.score);
+        const state = teamScore > opponentScore ? "win" : teamScore < opponentScore ? "loss" : "draw";
+        const label = state === "win" ? "Victòria" : state === "loss" ? "Derrota" : "Empat";
+        return '<span class="streak-dot ' + (state === "win" ? "" : state) + '" aria-label="' + label + '" title="' + label + '"></span>';
+      }).join("");
+      const result = card.querySelector(".result");
+      if(result) result.insertAdjacentElement("afterend", streak);
+    }
+
     function sortJbfScoutings(){
       const list = document.querySelector('[aria-label="Scouting Júnior B F"]');
       if(!list) return;
@@ -221,6 +264,7 @@
         const response = await fetch(FIREBASE_DB_URL + "/" + JBF_GAMES_PATH + ".json", { cache:"no-store" });
         if(!response.ok) throw new Error("Firebase read failed");
         const games = Object.values(await response.json() || {}).filter(game => game && game.teamKey === JBF_TEAM_KEY);
+        const completedGames = completedJbfGames(games);
         cards.forEach(card => {
           const opponent = normalizedText(card.dataset.scoutingOpponent);
           const date = card.dataset.scoutingDate || "";
@@ -230,6 +274,7 @@
             return rival.includes(opponent) && (!date || gameDate === date);
           }).sort((a, b) => String(b.updatedAt || b.savedAt || "").localeCompare(String(a.updatedAt || a.savedAt || "")));
           setResult(card, matches[0]);
+          renderStreak(card, completedGames);
         });
       } catch(error) {
         console.warn("No s'han pogut carregar els resultats de la Calculadora JBF.", error);

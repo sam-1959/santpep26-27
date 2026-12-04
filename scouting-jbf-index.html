@@ -229,7 +229,7 @@
 
     function renderStreak(card, games){
       const date = card.dataset.streakDate || card.dataset.scoutingDate;
-      const priorGames = games.filter(game => String(game.meta.date) <= date).slice(-5);
+      const priorGames = games.filter(game => String(game.meta.date) < date).slice(-5);
       if(!date || !priorGames.length) return;
       card.querySelector(".streak")?.remove();
       const streak = document.createElement("span");

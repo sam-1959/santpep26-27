@@ -191,6 +191,11 @@
     const JBF_TEAM_KEY = "lgf1vqte4cb7";
     // Actes d'entrenament, pretemporada o amistós: no formen part de la ratxa de lliga.
     const JBF_NON_LEAGUE_DATES = new Set(["2026-08-29", "2026-08-30", "2026-09-19"]);
+    // Ratxes confirmades manualment quan les actes inicials no reflecteixen el calendari de competició.
+    const JBF_STREAK_OVERRIDES = {
+      "2026-09-27": ["loss", "win", "loss"],
+      "2026-10-04": ["loss", "win", "loss"]
+    };
 
     function normalizedText(value){
       return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
@@ -230,18 +235,21 @@
     function renderStreak(card, games){
       const date = card.dataset.streakDate || card.dataset.scoutingDate;
       const priorGames = games.filter(game => String(game.meta.date) < date).slice(-5);
-      if(!date || !priorGames.length) return;
+      const override = JBF_STREAK_OVERRIDES[date];
+      const outcomes = override || priorGames.map(game => {
+        const teamScore = Number(game.teams.team.score), opponentScore = Number(game.teams.opp.score);
+        return teamScore > opponentScore ? "win" : teamScore < opponentScore ? "loss" : "draw";
+      });
+      if(!date || !outcomes.length) return;
       card.querySelector(".streak")?.remove();
       const streak = document.createElement("span");
       streak.className = "streak";
-      streak.setAttribute("aria-label", "Ratxa dels últims " + priorGames.length + " partits");
-      streak.title = priorGames.map(game => {
+      streak.setAttribute("aria-label", "Ratxa dels últims " + outcomes.length + " partits");
+      streak.title = override ? "Ratxa de competició confirmada" : priorGames.map(game => {
         const team = game.teams.team, opponent = game.teams.opp;
         return game.meta.date + ": JBF " + team.score + "–" + opponent.score + " " + opponent.name;
       }).join(" · ");
-      streak.innerHTML = '<span class="streak-label">Ratxa</span>' + priorGames.map(game => {
-        const teamScore = Number(game.teams.team.score), opponentScore = Number(game.teams.opp.score);
-        const state = teamScore > opponentScore ? "win" : teamScore < opponentScore ? "loss" : "draw";
+      streak.innerHTML = '<span class="streak-label">Ratxa</span>' + outcomes.map(state => {
         const label = state === "win" ? "Victòria" : state === "loss" ? "Derrota" : "Empat";
         return '<span class="streak-dot ' + (state === "win" ? "" : state) + '" aria-label="' + label + '" title="' + label + '"></span>';
       }).join("");

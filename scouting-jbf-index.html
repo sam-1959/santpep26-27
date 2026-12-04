@@ -198,6 +198,9 @@
       "2026-10-04": ["loss", "win", "loss"],
       "2026-10-10": ["loss", "win", "loss", "postponed", "loss"]
     };
+    const JBF_POSTPONED_GAMES = [
+      { scheduledDate:"2026-10-04", playedDate:"2026-10-31" }
+    ];
 
     function normalizedText(value){
       return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
@@ -238,10 +241,17 @@
       const date = card.dataset.streakDate || card.dataset.scoutingDate;
       const priorGames = games.filter(game => String(game.meta.date) < date).slice(-5);
       const override = JBF_STREAK_OVERRIDES[date];
-      const outcomes = override || priorGames.map(game => {
+      const timeline = priorGames.map(game => {
         const teamScore = Number(game.teams.team.score), opponentScore = Number(game.teams.opp.score);
-        return teamScore > opponentScore ? "win" : teamScore < opponentScore ? "loss" : "draw";
+        return { date:String(game.meta.date), state:teamScore > opponentScore ? "win" : teamScore < opponentScore ? "loss" : "draw" };
       });
+      JBF_POSTPONED_GAMES.forEach(game => {
+        if(date >= game.scheduledDate && date < game.playedDate){
+          const index = timeline.findIndex(item => item.date >= game.scheduledDate);
+          timeline.splice(index < 0 ? timeline.length : index, 0, { date:game.scheduledDate, state:"postponed" });
+        }
+      });
+      const outcomes = override || timeline.slice(-5).map(item => item.state);
       if(!date || !outcomes.length) return;
       card.querySelector(".streak")?.remove();
       const streak = document.createElement("span");

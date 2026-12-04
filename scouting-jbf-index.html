@@ -259,8 +259,7 @@
         const team = game.teams.team, opponent = game.teams.opp;
         return game.meta.date + ": JBF " + team.score + "–" + opponent.score + " " + opponent.name;
       }).join(" · ");
-      // La Fede mostra el resultat més recent a l'esquerra.
-      streak.innerHTML = '<span class="streak-label">Ratxa</span>' + outcomes.slice().reverse().map(state => {
+      streak.innerHTML = '<span class="streak-label">Ratxa</span>' + outcomes.map(state => {
         const label = state === "win" ? "Victòria" : state === "loss" ? "Derrota" : "Empat";
         return '<span class="streak-dot ' + (state === "win" ? "" : state) + '" aria-label="' + label + '" title="' + label + '"></span>';
       }).join("");

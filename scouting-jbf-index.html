@@ -274,7 +274,10 @@
       const list = document.querySelector('[aria-label="Scouting Júnior B F"]');
       if(!list) return;
       const cards = Array.from(list.querySelectorAll('[data-scouting-date]'));
-      cards.sort((a, b) => String(b.dataset.scoutingDate).localeCompare(String(a.dataset.scoutingDate)));
+      cards.sort((a, b) => {
+        const matchday = card => Number(card.querySelector(".matchday strong")?.textContent) || 0;
+        return matchday(b) - matchday(a);
+      });
       cards.forEach(card => list.appendChild(card));
       const empty = list.querySelector('.empty');
       if(empty) list.appendChild(empty);

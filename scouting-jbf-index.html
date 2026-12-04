@@ -99,12 +99,12 @@
         </span>
         <span class="go">Obrir →</span>
       </a>
-      <a class="scouting-link" href="scouting-jbf-sese-b-31-octubre.html" data-scouting-opponent="SESE" data-scouting-date="2026-10-31">
+      <a class="scouting-link" href="scouting-jbf-sese-b-31-octubre.html" data-scouting-opponent="SESE" data-scouting-date="2026-10-31" data-streak-date="2026-10-04">
         <span class="matchday">Jornada<strong>5</strong></span>
         <img class="opponent-logo" src="assets/sese-logo.svg" alt="Logo SESE B" />
         <span>
           <h3>SESE B</h3>
-          <p>Dissabte 31 d’octubre · 17:45 · Partit a casa.</p>
+          <p>Dissabte 31 d’octubre · 17:45 · Partit recuperat de la J5 (04/10) · Casa.</p>
           <span class="result win">JBF 68 – 63 SESE B · Victòria</span>
         </span>
         <span class="go">Obrir →</span>
@@ -228,7 +228,7 @@
     }
 
     function renderStreak(card, games){
-      const date = card.dataset.scoutingDate;
+      const date = card.dataset.streakDate || card.dataset.scoutingDate;
       const priorGames = games.filter(game => String(game.meta.date) <= date).slice(-5);
       if(!date || !priorGames.length) return;
       card.querySelector(".streak")?.remove();

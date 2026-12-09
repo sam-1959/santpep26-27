@@ -984,7 +984,7 @@
       }
       const rejectionRecords = rejectionRecordsFor(person, game, assignment);
       if (rejectionRecords.length) {
-        reasons.push("La persona ja ha rebutjat una taula en aquesta mateixa franja horària.");
+        reasons.push("La persona ja ha rebutjat una taula aquest mateix dia.");
       }
       const profile = tablePeopleProfiles[personKey(person)] || (PEOPLE.includes(person)
         ? { name: person, active:true, playerTeams:[], assistantTeams:[], siblingTeams:[] }
@@ -1053,9 +1053,8 @@
       return Object.keys(assignment.rejectedPeople || {}).filter(Boolean);
     }
 
-    function sameTableTimeSlot(firstGame, secondGame){
-      return !!firstGame?.date && !!firstGame?.time &&
-        firstGame.date === secondGame?.date && firstGame.time === secondGame?.time;
+    function sameTableDay(firstGame, secondGame){
+      return !!firstGame?.date && firstGame.date === secondGame?.date;
     }
 
     function rejectionRecordsFor(person, game, currentAssignment = assignmentFor(game.id)){
@@ -1072,7 +1071,7 @@
         const rejectedGame = games.find(item => item.id === id) ||
           games.find(item => assignment.game && assignmentMatchKey(item) === assignmentMatchKey(assignment.game)) ||
           assignment.game;
-        if (sameTableTimeSlot(game, rejectedGame)) records.push({ game:rejectedGame });
+        if (sameTableDay(game, rejectedGame)) records.push({ game:rejectedGame });
       });
       return records;
     }
@@ -1878,7 +1877,7 @@
           `<li>No es repeteix la mateixa persona al mateix partit. Descartes per duplicat al partit: ${escapeHtml(log.sameGameSkipped)}.</li>` +
           `<li>No es recomana una persona si juga o ajuda en l’equip del partit.</li>` +
           `<li>No es recomana una persona si el seu equip o l’equip on ajuda juga el mateix dia i en la mateixa franja ampla, matí o tarda.</li>` +
-          `<li>Les persones que han rebutjat un partit no tornen a sortir a la proposta d’aquella mateixa taula.</li>` +
+          `<li>Les persones que han rebutjat un partit no tornen a sortir a cap proposta de la resta de la jornada d’aquell dia.</li>` +
           `<li>Es balancegen les taules del mes perquè el repartiment sigui aproximadament equivalent. Fallbacks per restriccions: ${escapeHtml(log.balancedFallbacks)}.</li>` +
           `<li>Mini A M, Mini B M i Mini F requereixen com a mínim una taula amb experiència; si no n’hi ha cap disponible, la plaça queda pendent.</li>` +
         `</ul>`;

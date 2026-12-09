@@ -221,7 +221,13 @@
       try { const response = await fetch(firebaseUrl(ENTRIES_PATH),{cache:'no-store'}); if(!response.ok) throw new Error('Firebase '+response.status); const data = await response.json(); entries = Object.values(data || {}).filter(entry => entry && !entry.archived); loaded = true; }
       catch(error) { entries = []; setStatus("No s'han pogut carregar els registres encara.",'err'); }
       renderSummary(); renderHistory();
-      if(loaded) loadTrainingForSelectedDate();
+      if(loaded) {
+        // Forcem la data actual després de carregar Firebase: així una data
+        // restaurada pel navegador o una sessió antiga no substitueix la
+        // sessió nova d'avui quan encara no n'hi ha cap de desada.
+        document.getElementById('trainingDate').value = todayISO();
+        loadTrainingForSelectedDate();
+      }
     }
     async function saveSession(){
       const trainingDate = document.getElementById('trainingDate').value;

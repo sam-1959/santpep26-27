@@ -699,20 +699,13 @@
 
     function mergeStandaloneVisits(requestRows){
       if(!standaloneVisits.length) return requestRows;
-      const playersWithRequest = new Set(requestRows.map(row => teamCategory(row.team) + "|" + normalizeName(row.player)));
-      const latestStandaloneByPlayer = new Map();
-      standaloneVisits.forEach(visit => {
-        const key = teamCategory(visit.team) + "|" + normalizeName(visit.name);
-        const previous = latestStandaloneByPlayer.get(key);
-        const timestamp = visit.date ? visit.date.getTime() : 0;
-        const previousTimestamp = previous && previous.date ? previous.date.getTime() : 0;
-        if(!previous || timestamp >= previousTimestamp) latestStandaloneByPlayer.set(key, visit);
-      });
-      const visitRows = [...latestStandaloneByPlayer.values()]
-        .filter(visit => !playersWithRequest.has(teamCategory(visit.team) + "|" + normalizeName(visit.name)))
+      // Cada visita registrada sense una petició vinculada és un cas propi:
+      // s'ha de veure el dia de la visita, encara que la jugadora tingui
+      // peticions o visites anteriors.
+      const visitRows = standaloneVisits
         .map(visit => ({
           id: "visit-only:" + visit.id,
-          createdAt: visit.createdAt || visit.date,
+          createdAt: visit.date || visit.createdAt,
           injuryDate: null,
           team: visit.team,
           gender: visit.gender,

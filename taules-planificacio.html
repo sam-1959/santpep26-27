@@ -1066,7 +1066,12 @@
       }
       Object.entries(assignments).forEach(([id, assignment]) => {
         if (id === game.id || !rejectedPeopleFor(null, assignment).includes(person)) return;
-        const rejectedGame = games.find(item => item.id === id) || assignment.game;
+        // Si un partit s'ha reprogramat, l'assignació pot conservar encara
+        // la seva clau i hora anteriors. Relacionem-la amb el partit actual
+        // abans de comparar la franja del rebuig.
+        const rejectedGame = games.find(item => item.id === id) ||
+          games.find(item => assignment.game && assignmentMatchKey(item) === assignmentMatchKey(assignment.game)) ||
+          assignment.game;
         if (sameTableTimeSlot(game, rejectedGame)) records.push({ game:rejectedGame });
       });
       return records;

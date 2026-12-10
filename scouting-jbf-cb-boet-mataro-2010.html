@@ -23,8 +23,9 @@
     @media print{.player-stats{min-width:0;table-layout:fixed}.player-stats th,.player-stats td{padding:3px;font-size:7pt;white-space:normal;overflow-wrap:anywhere}.player-stats th:nth-child(2){width:23%}}
     @media print{.points-chart{min-width:0}}
   </style>
+<link rel="stylesheet" href="assets/scouting-fases.css">
 </head>
-<body>
+<body data-scouting-resource="cb-boet-mataro-2010">
   <header>
     <a href="scouting-jbf-index.html"><img class="logo" src="assets/santpep-logo.png" alt="Tornar a l’índex de scouting"></a>
     <div><h1><span>CB Sant Josep de Badalona · JBF</span>Scouting CB Boet Mataró 2010</h1><p>Fases d’ascens · Grup 2 · Classificació a la jornada 14</p></div>
@@ -32,8 +33,9 @@
   <main>
     <a class="back" href="scouting-jbf-index.html">← Tornar a l’índex de scouting</a>
     <div class="top"><div><h2>Radiografia del rival</h2><p>Classificació, estadístiques dels 13 partits, perfil de tir i plantilla amb referències individuals.</p></div><button class="print" type="button" onclick="window.print()">Imprimir</button></div>
-    <section class="grid" aria-label="Scouting del Boet">
-      <article class="panel full">
+    <nav class="section-nav" aria-label="Seccions del scouting"><a href="#section-1">Classificació</a><a href="#section-3">Comparativa JBF</a><a href="#section-6">Lectura</a><a href="#section-7">Pla de partit</a><a href="#section-8">Estadístiques</a><a href="#section-9">Jugadores</a><a href="#section-19">Vídeo i observacions</a></nav>
+<section class="grid" aria-label="Scouting Boet">
+<article id="section-0" class="panel">
         <div class="hero">
           <div class="rival"><img class="crest" src="assets/boet-mataro-logo.jpeg" alt="Escut del Boet Mataró"><div><h2>CB Boet Mataró 2010</h2><p>5è classificat · 13 partits jugats · 19 punts.</p><p><span class="tag">Scouting estadístic · vídeo i pla de partit pendents</span></p></div></div>
           <div class="kpis">
@@ -44,121 +46,83 @@
           </div>
         </div>
       </article>
-      <article class="panel">
-        <h3>Dades confirmades</h3><p class="sub">Acumulat de 13 partits a la classificació de la jornada 14.</p>
-        <table><tbody>
-          <tr><th scope="row">Victòries</th><td class="num">6 (46,2%)</td></tr>
-          <tr><th scope="row">Derrotes</th><td class="num">7</td></tr>
-          <tr><th scope="row">Punts a favor</th><td class="num">860 · 66,2 per partit</td></tr>
-          <tr><th scope="row">Punts en contra</th><td class="num">859 · 66,1 per partit</td></tr>
-          <tr><th scope="row">Diferencial</th><td class="num">+1 total · +0,1 per partit</td></tr>
-        </tbody></table>
-      </article>
-      <article class="panel">
-        <h3>Lectura de la classificació</h3><div class="callouts">
-          <div class="call"><strong>Balanç proper al 50%.</strong><p>Una victòria menys que derrotes i un diferencial acumulat pràcticament neutre. En els últims sis partits hi ha dos marges de fins a 3 punts i quatre de 12 a 22 punts.</p></div>
-          <div class="call"><strong>Mateix balanç que el CENG.</strong><p>Tots dos sumen 6–7; el Boet figura 5è i el CENG 6è a la captura. El criteri de desempat no hi consta.</p></div>
-          <div class="call warn"><strong>Perfil tàctic pendent.</strong><p>Les estadístiques identifiquen referències individuals, però no confirmen el ritme, les posicions ni els sistemes de joc. Calen vídeo o observacions per preparar el pla de partit.</p></div>
+<article id="section-1" class="panel half">
+        <h3>Classificació de referència</h3>
+        <div class="table-wrap" role="region" aria-label="Classificació a la jornada 14" tabindex="0">
+          <div class="table-wrap"><table class="standings">
+            <caption>Jornada 14 · Alguns equips tenen partits pendents. Font: captura facilitada.</caption>
+            <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col" class="num">J</th><th scope="col" class="num">G</th><th scope="col" class="num">P</th><th scope="col" class="num">PF</th><th scope="col" class="num">PC</th><th scope="col" class="num">Punts</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><th scope="row">C.B Grup Barna B</th><td class="num">13</td><td class="num">9</td><td class="num">4</td><td class="num">800</td><td class="num">705</td><td class="num">22</td></tr>
+              <tr><td>2</td><th scope="row">CB. Cornellà B</th><td class="num">13</td><td class="num">9</td><td class="num">4</td><td class="num">873</td><td class="num">793</td><td class="num">22</td></tr>
+              <tr><td>3</td><th scope="row">Marine Capital Jet Terrassa U17</th><td class="num">12</td><td class="num">8</td><td class="num">4</td><td class="num">745</td><td class="num">660</td><td class="num">20</td></tr>
+              <tr><td>4</td><th scope="row">C.B. Prat - Montibello</th><td class="num">13</td><td class="num">7</td><td class="num">6</td><td class="num">826</td><td class="num">726</td><td class="num">20</td></tr>
+              <tr class="boet"><td>5</td><th scope="row">CB Boet Mataró 2010</th><td class="num">13</td><td class="num">6</td><td class="num">7</td><td class="num">860</td><td class="num">859</td><td class="num">19</td></tr>
+              <tr><td>6</td><th scope="row">CENG Tallers Cardenyes</th><td class="num">13</td><td class="num">6</td><td class="num">7</td><td class="num">815</td><td class="num">777</td><td class="num">19</td></tr>
+              <tr><td>7</td><th scope="row">BC Torroella U17</th><td class="num">13</td><td class="num">3</td><td class="num">10</td><td class="num">624</td><td class="num">928</td><td class="num">16</td></tr>
+              <tr><td>8</td><th scope="row">BAM U17</th><td class="num">12</td><td class="num">3</td><td class="num">9</td><td class="num">630</td><td class="num">725</td><td class="num">15</td></tr>
+            </tbody>
+          </table></div>
         </div>
       </article>
-      <article class="panel">
-        <h3>Tir de la temporada · tirs lliures</h3><p class="sub">Acumulat de l’equip en 13 partits. Font: captura de tir facilitada.</p>
-        <table><tbody>
-          <tr><th scope="row">Tirs lliures anotats / intentats</th><td class="num">134 / 288</td></tr>
-          <tr><th scope="row">Encert en tirs lliures</th><td class="num"><strong>46,5%</strong> · 47% a la font</td></tr>
-          <tr><th scope="row">Anotats per partit</th><td class="num">10,3</td></tr>
-          <tr><th scope="row">Intentats per partit</th><td class="num">22,2</td></tr>
-        </tbody></table>
-        <div class="call warn" style="margin-top:16px"><strong>Menys de la meitat dels tirs lliures convertits.</strong><p>El percentatge global és del 46,5%, amb 22,2 intents per partit. L’encert varia entre jugadores: vegeu el detall individual i el volum d’intents a la taula de plantilla.</p></div>
-      </article>
-      <article class="panel">
-        <h3>D’on surten els 860 punts</h3><p class="sub">Pes de cada tipus de tir en l’anotació total; no són percentatges d’encert.</p>
-        <table><thead><tr><th scope="col">Origen dels punts</th><th scope="col" class="num">Percentatge de la font</th></tr></thead><tbody>
-          <tr><th scope="row">Cistelles de dos punts · 243 (18,7/partit)</th><td class="num">57%</td></tr>
-          <tr><th scope="row">Cistelles de tres punts · 80 (6,2/partit)</th><td class="num">28%</td></tr>
-          <tr><th scope="row">Tirs lliures</th><td class="num">16%</td></tr>
-        </tbody></table>
-        <p class="sub">Els percentatges publicats estan arrodonits i sumen 101%. La taula dels 13 partits confirma 243 cistelles de dos (486 punts), 80 triples (240 punts) i 134 tirs lliures: 860 punts en total.</p>
-        <div class="call"><strong>El triple aporta aproximadament el 28% dels punts.</strong><p>És una part rellevant de l’anotació. La captura no inclou els intents de dos ni de tres: encara no podem calcular-ne l’encert ni valorar l’eficiència del tir de camp.</p></div>
-      </article>
-      <article class="panel full">
-        <h3>Balanç de la temporada</h3><p class="sub">Font: captura del balanç facilitada · 13 partits jugats.</p>
-        <table><thead><tr><th scope="col">Àmbit</th><th scope="col" class="num">Balanç / resultat</th><th scope="col" class="num">Diferencial</th></tr></thead><tbody>
-          <tr><th scope="row">Casa</th><td class="num">3–3</td><td class="num">+3,3 per partit</td></tr>
-          <tr><th scope="row">Fora</th><td class="num">3–4</td><td class="num">−2,7 per partit</td></tr>
-          <tr><th scope="row">Millor marge · BC Torroella U17</th><td class="num">69–44</td><td class="num positive">+25</td></tr>
-          <tr><th scope="row">Pitjor marge · C.B. Prat - Montibello</th><td class="num">63–83</td><td class="num negative">−20</td></tr>
-        </tbody></table>
-      </article>
-      <article class="panel full">
-        <h3>Últims sis partits</h3><p class="sub">Del més recent al més antic, ordenats per data de joc. Marcadors expressats com a punts del Boet – punts del rival.</p>
+<article id="section-2" class="panel half">
+        <h3>Últims partits Boet</h3><p class="sub">Del més recent al més antic, ordenats per data de joc. Marcadors expressats com a punts del Boet – punts del rival.</p>
         <div class="table-wrap" role="region" aria-label="Resultats recents del Boet" tabindex="0">
-          <table class="standings recent-games"><thead><tr><th scope="col">Data</th><th scope="col">Jornada</th><th scope="col">Condició</th><th scope="col">Rival</th><th scope="col">Balanç</th><th scope="col" class="num">Resultat</th><th scope="col" class="num">+/−</th></tr></thead><tbody>
+          <div class="table-wrap"><table class="standings recent-games"><thead><tr><th scope="col">Data</th><th scope="col">Jornada</th><th scope="col">Condició</th><th scope="col">Rival</th><th scope="col">Balanç</th><th scope="col" class="num">Resultat</th><th scope="col" class="num">+/−</th></tr></thead><tbody>
             <tr><td>28/11/2026</td><td>J13</td><td>Fora</td><th scope="row">BAM U17</th><td class="positive">Victòria</td><td class="num">66–52</td><td class="num positive">+14</td></tr>
             <tr><td>22/11/2026</td><td>J12</td><td>Casa</td><th scope="row">Marine Capital Jet Terrassa U17</th><td class="negative">Derrota</td><td class="num">62–64</td><td class="num negative">−2</td></tr>
             <tr><td>14/11/2026</td><td>J11</td><td>Fora</td><th scope="row">BC Torroella U17</th><td class="positive">Victòria</td><td class="num">84–62</td><td class="num positive">+22</td></tr>
             <tr><td>07/11/2026</td><td>J10</td><td>Casa</td><th scope="row">C.B Grup Barna B</th><td class="negative">Derrota</td><td class="num">56–68</td><td class="num negative">−12</td></tr>
             <tr><td>01/11/2026</td><td>J8</td><td>Casa</td><th scope="row">CB. Cornellà B</th><td class="positive">Victòria</td><td class="num">69–66</td><td class="num positive">+3</td></tr>
             <tr><td>31/10/2026</td><td>J9</td><td>Fora</td><th scope="row">C.B. Prat - Montibello</th><td class="negative">Derrota</td><td class="num">63–83</td><td class="num negative">−20</td></tr>
-          </tbody></table>
+          </tbody></table></div>
         </div>
         <div class="callouts" style="margin-top:16px">
           <div class="call"><strong>3 victòries i 3 derrotes en els últims sis.</strong><p>Alternança de resultats: V–D–V–D–V–D del més recent al més antic. Mitjanes calculades sobre aquests sis partits: 66,7 punts anotats i 65,8 rebuts; diferencial total de +5.</p></div>
           <div class="call"><strong>Dos finals ajustats en aquesta mostra.</strong><p>Victòria per 3 punts contra Cornellà i derrota per 2 contra Terrassa. Els altres quatre marges van de 12 a 22 punts.</p></div>
         </div>
       </article>
-      <article class="panel full">
-        <h3>Rendiment situacional</h3><p class="sub">Mitjanes per partit segons el context. Dades de la captura contrastades amb els 13 resultats.</p>
-        <div class="table-wrap" role="region" aria-label="Rendiment situacional del Boet" tabindex="0">
-          <table class="standings situational"><thead><tr><th scope="col">Context</th><th scope="col" class="num">PJ</th><th scope="col" class="num">V–D</th><th scope="col" class="num">PF</th><th scope="col" class="num">PC</th><th scope="col" class="num">+/−</th></tr></thead><tbody>
-            <tr><th scope="row">Temporada completa</th><td class="num">13</td><td class="num">6–7</td><td class="num">66,2</td><td class="num">66,1</td><td class="num positive">+0,1</td></tr>
-            <tr><th scope="row">Com a local</th><td class="num">6</td><td class="num">3–3</td><td class="num">69,0</td><td class="num">65,7</td><td class="num positive">+3,3</td></tr>
-            <tr><th scope="row">Com a visitant</th><td class="num">7</td><td class="num">3–4</td><td class="num">63,7</td><td class="num">66,4</td><td class="num negative">−2,7</td></tr>
-            <tr><th scope="row">En victòries</th><td class="num">6</td><td class="num">6–0</td><td class="num">73,5</td><td class="num">60,8</td><td class="num positive">+12,7</td></tr>
-            <tr><th scope="row">En derrotes</th><td class="num">7</td><td class="num">0–7</td><td class="num">59,9</td><td class="num">70,6</td><td class="num negative">−10,7</td></tr>
-            <tr><th scope="row">Partits ajustats (marge de fins a 5)</th><td class="num">4</td><td class="num">2–2</td><td class="num">70,0</td><td class="num">69,8</td><td class="num positive">+0,3</td></tr>
-            <tr><th scope="row">Partits amb marge superior a 15</th><td class="num">4</td><td class="num">2–2</td><td class="num">67,0</td><td class="num">64,5</td><td class="num positive">+2,5</td></tr>
-          </tbody></table>
-        </div>
-        <p class="sub">El diferencial es calcula abans d’arrodonir. Per això, en els partits ajustats, 70,0 − 69,8 no reprodueix exactament el +0,3 publicat.</p>
-        <div class="call"><strong>Més anotació a casa; balanç equilibrat en finals ajustats.</strong><p>A casa anoten 69,0 punts, davant dels 63,7 a fora. En els quatre partits resolts per un màxim de 5 punts tenen un balanç de 2–2: aquesta mostra no indica un domini dels finals ajustats.</p></div>
+<article id="section-3" class="panel half"><h3>Comparativa directa Boet vs JBF</h3><p class="sub">Dades del rival disponibles en 13 partits. Cal una referència del JBF del mateix període per completar la comparació.</p><div class="table-wrap"><div class="table-wrap"><table><thead><tr><th>Equip</th><th>Pos.</th><th>Balanç</th><th>PF/P</th><th>PC/P</th><th>DIF/P</th></tr></thead><tbody><tr><th scope="row">Boet</th><td>5è</td><td>6–7</td><td>66,2</td><td>66,1</td><td>+0,1</td></tr><tr><th scope="row">JBF</th><td colspan="5">Pendent de dades del mateix període</td></tr></tbody></table></div></div></article>
+<article id="section-4" class="panel half">
+        <h3>Producció ofensiva</h3><p class="sub">Pes de cada tipus de tir en l’anotació total; no són percentatges d’encert.</p>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Origen dels punts</th><th scope="col" class="num">Percentatge de la font</th></tr></thead><tbody>
+          <tr><th scope="row">Cistelles de dos punts · 243 (18,7/partit)</th><td class="num">57%</td></tr>
+          <tr><th scope="row">Cistelles de tres punts · 80 (6,2/partit)</th><td class="num">28%</td></tr>
+          <tr><th scope="row">Tirs lliures</th><td class="num">16%</td></tr>
+        </tbody></table></div>
+        <p class="sub">Els percentatges publicats estan arrodonits i sumen 101%. La taula dels 13 partits confirma 243 cistelles de dos (486 punts), 80 triples (240 punts) i 134 tirs lliures: 860 punts en total.</p>
+        <div class="call"><strong>El triple aporta aproximadament el 28% dels punts.</strong><p>És una part rellevant de l’anotació. La captura no inclou els intents de dos ni de tres: encara no podem calcular-ne l’encert ni valorar l’eficiència del tir de camp.</p></div>
       </article>
-      <article class="panel">
-        <h3>Punts per quart</h3><p class="sub">Mitjanes de punts a favor i en contra transcrites de la captura.</p>
-        <table class="quarter-stats"><thead><tr><th scope="col">Quart</th><th scope="col" class="num">PF</th><th scope="col" class="num">PC</th></tr></thead><tbody>
-          <tr><th scope="row">P1</th><td class="num">15,9</td><td class="num">16,2</td></tr>
-          <tr><th scope="row">P2</th><td class="num">18,3</td><td class="num">17,8</td></tr>
-          <tr><th scope="row">P3</th><td class="num">15,7</td><td class="num">16,0</td></tr>
-          <tr><th scope="row">P4</th><td class="num">16,2</td><td class="num">16,2</td></tr>
-        </tbody></table>
-        <p class="sub">Valors arrodonits a una decimal: la suma dels quarts pot diferir de la mitjana global. Encara falten els parcials de cada partit per valorar-ne la regularitat.</p>
-        <div class="call"><strong>El segon quart és el de més anotació.</strong><p>P2 registra 18,3 PF i 17,8 PC. P1 i P3 tenen lleugers desavantatges; P4 queda igualat a 16,2. Aquestes mitjanes no mostren una caiguda específica al tram final.</p></div>
+<article id="section-5" class="panel half">
+        <h3>Tir lliure</h3><p class="sub">Acumulat de l’equip en 13 partits. Font: captura de tir facilitada.</p>
+        <div class="table-wrap"><table><tbody>
+          <tr><th scope="row">Tirs lliures anotats / intentats</th><td class="num">134 / 288</td></tr>
+          <tr><th scope="row">Encert en tirs lliures</th><td class="num"><strong>46,5%</strong> · 47% a la font</td></tr>
+          <tr><th scope="row">Anotats per partit</th><td class="num">10,3</td></tr>
+          <tr><th scope="row">Intentats per partit</th><td class="num">22,2</td></tr>
+        </tbody></table></div>
+        <div class="call warn" style="margin-top:16px"><strong>Menys de la meitat dels tirs lliures convertits.</strong><p>El percentatge global és del 46,5%, amb 22,2 intents per partit. L’encert varia entre jugadores: vegeu el detall individual i el volum d’intents a la taula de plantilla.</p></div>
       </article>
-      <article class="panel">
-        <h3>Distribució dels marges</h3><p class="sub">13 partits · 6 victòries i 7 derrotes.</p>
-        <table class="margin-stats"><thead><tr><th scope="col">Resultat i marge</th><th scope="col" class="num">Partits</th></tr></thead><tbody>
-          <tr><th scope="row">Derrota per més de 15</th><td class="num">2</td></tr>
-          <tr><th scope="row">Derrota per 6–15</th><td class="num">3</td></tr>
-          <tr><th scope="row">Derrota per 1–5</th><td class="num">2</td></tr>
-          <tr><th scope="row">Victòria per 1–5</th><td class="num">2</td></tr>
-          <tr><th scope="row">Victòria per 6–15</th><td class="num">2</td></tr>
-          <tr><th scope="row">Victòria per més de 15</th><td class="num">2</td></tr>
-        </tbody></table>
-        <div class="call"><strong>El diferencial global gairebé neutre amaga marges diversos.</strong><p>Quatre partits es resolen per 5 punts o menys, cinc per 6–15 i quatre per més de 15. No tots els partits han estat ajustats.</p></div>
-      </article>
-      <article class="panel full">
-        <h3>Evolució anotadora per partit</h3><p class="sub">Punts a favor (PF) · Ordre cronològic de joc: la J9 precedeix la J8. V: victòria; D: derrota. La línia discontínua marca la mitjana de temporada de 66,2 punts.</p>
-        <div class="table-wrap" role="region" aria-label="Gràfic de punts per partit, desplaçable horitzontalment" tabindex="0"><svg class="points-chart" viewBox="0 0 1100 370" role="img" aria-labelledby="points-title points-desc" xmlns="http://www.w3.org/2000/svg"><title id="points-title">Punts anotats pel Boet en els 13 partits</title><desc id="points-desc">Ordre de joc: J1: 56 punts, derrota; J2: 77 punts, derrota; J3: 53 punts, derrota; J4: 69 punts, victòria; J5: 52 punts, derrota; J6: 81 punts, victòria; J7: 72 punts, victòria; J9: 63 punts, derrota; J8: 69 punts, victòria; J10: 56 punts, derrota; J11: 84 punts, victòria; J12: 62 punts, derrota; J13: 66 punts, victòria. Mitjana de temporada: 66,2 punts.</desc><line x1="50" y1="310" x2="1090" y2="310" stroke="#dce5ec"/><text x="40" y="314" text-anchor="end" fill="#64717e" font-size="13">0</text><line x1="50" y1="260" x2="1090" y2="260" stroke="#dce5ec"/><text x="40" y="264" text-anchor="end" fill="#64717e" font-size="13">20</text><line x1="50" y1="210" x2="1090" y2="210" stroke="#dce5ec"/><text x="40" y="214" text-anchor="end" fill="#64717e" font-size="13">40</text><line x1="50" y1="160" x2="1090" y2="160" stroke="#dce5ec"/><text x="40" y="164" text-anchor="end" fill="#64717e" font-size="13">60</text><line x1="50" y1="110" x2="1090" y2="110" stroke="#dce5ec"/><text x="40" y="114" text-anchor="end" fill="#64717e" font-size="13">80</text><line x1="50" y1="60" x2="1090" y2="60" stroke="#dce5ec"/><text x="40" y="64" text-anchor="end" fill="#64717e" font-size="13">100</text><g><title>J1 · 06/09/2026 · CB. Cornellà B · 56–67</title><rect x="65" y="170" width="56" height="140" rx="2" fill="#075a9a"/><text x="93" y="162" text-anchor="middle" font-size="14" fill="#263544">56</text><text x="93" y="333" text-anchor="middle" font-size="14" fill="#263544">J1</text><rect x="83" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="93" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J2 · 12/09/2026 · C.B. Prat - Montibello · 77–80</title><rect x="144" y="117.5" width="56" height="192.5" rx="2" fill="#075a9a"/><text x="172" y="109.5" text-anchor="middle" font-size="14" fill="#263544">77</text><text x="172" y="333" text-anchor="middle" font-size="14" fill="#263544">J2</text><rect x="162" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="172" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J3 · 20/09/2026 · C.B Grup Barna B · 53–63</title><rect x="223" y="177.5" width="56" height="132.5" rx="2" fill="#075a9a"/><text x="251" y="169.5" text-anchor="middle" font-size="14" fill="#263544">53</text><text x="251" y="333" text-anchor="middle" font-size="14" fill="#263544">J3</text><rect x="241" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="251" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J4 · 26/09/2026 · BC Torroella U17 · 69–44</title><rect x="302" y="137.5" width="56" height="172.5" rx="2" fill="#075a9a"/><text x="330" y="129.5" text-anchor="middle" font-size="14" fill="#263544">69</text><text x="330" y="333" text-anchor="middle" font-size="14" fill="#263544">J4</text><rect x="320" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="330" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J5 · 04/10/2026 · Marine Capital Jet Terrassa U17 · 52–69</title><rect x="381" y="180" width="56" height="130" rx="2" fill="#075a9a"/><text x="409" y="172" text-anchor="middle" font-size="14" fill="#263544">52</text><text x="409" y="333" text-anchor="middle" font-size="14" fill="#263544">J5</text><rect x="399" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="409" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J6 · 11/10/2026 · Bàsquet Ateneu Montserrat · 81–72</title><rect x="460" y="107.5" width="56" height="202.5" rx="2" fill="#075a9a"/><text x="488" y="99.5" text-anchor="middle" font-size="14" fill="#263544">81</text><text x="488" y="333" text-anchor="middle" font-size="14" fill="#263544">J6</text><rect x="478" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="488" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J7 · 17/10/2026 · CENG Tallers Cardenyes · 72–69</title><rect x="539" y="130" width="56" height="180" rx="2" fill="#075a9a"/><text x="567" y="122" text-anchor="middle" font-size="14" fill="#263544">72</text><text x="567" y="333" text-anchor="middle" font-size="14" fill="#263544">J7</text><rect x="557" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="567" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J9 · 31/10/2026 · C.B. Prat - Montibello · 63–83</title><rect x="618" y="152.5" width="56" height="157.5" rx="2" fill="#075a9a"/><text x="646" y="144.5" text-anchor="middle" font-size="14" fill="#263544">63</text><text x="646" y="333" text-anchor="middle" font-size="14" fill="#263544">J9</text><rect x="636" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="646" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J8 · 01/11/2026 · CB. Cornellà B · 69–66</title><rect x="697" y="137.5" width="56" height="172.5" rx="2" fill="#075a9a"/><text x="725" y="129.5" text-anchor="middle" font-size="14" fill="#263544">69</text><text x="725" y="333" text-anchor="middle" font-size="14" fill="#263544">J8</text><rect x="715" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="725" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J10 · 07/11/2026 · C.B Grup Barna B · 56–68</title><rect x="776" y="170" width="56" height="140" rx="2" fill="#075a9a"/><text x="804" y="162" text-anchor="middle" font-size="14" fill="#263544">56</text><text x="804" y="333" text-anchor="middle" font-size="14" fill="#263544">J10</text><rect x="794" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="804" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J11 · 14/11/2026 · BC Torroella U17 · 84–62</title><rect x="855" y="100" width="56" height="210" rx="2" fill="#075a9a"/><text x="883" y="92" text-anchor="middle" font-size="14" fill="#263544">84</text><text x="883" y="333" text-anchor="middle" font-size="14" fill="#263544">J11</text><rect x="873" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="883" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J12 · 22/11/2026 · Marine Capital Jet Terrassa U17 · 62–64</title><rect x="934" y="155" width="56" height="155" rx="2" fill="#075a9a"/><text x="962" y="147" text-anchor="middle" font-size="14" fill="#263544">62</text><text x="962" y="333" text-anchor="middle" font-size="14" fill="#263544">J12</text><rect x="952" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="962" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J13 · 28/11/2026 · BAM U17 · 66–52</title><rect x="1013" y="145" width="56" height="165" rx="2" fill="#075a9a"/><text x="1041" y="137" text-anchor="middle" font-size="14" fill="#263544">66</text><text x="1041" y="333" text-anchor="middle" font-size="14" fill="#263544">J13</text><rect x="1031" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="1041" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><line x1="50" y1="144.61538461538458" x2="1090" y2="144.61538461538458" stroke="#b06b00" stroke-width="2" stroke-dasharray="7 5"/></svg></div>
+<article id="section-6" class="panel"><h3>Lectura per scouting</h3>
         <div class="callouts">
-          <div class="call"><strong>Entre 52 i 84 punts, amb una mitjana de 66,2.</strong><p>Mínim de 52 a Terrassa (J5) i màxim de 84 a Torroella (J11). Sis partits superen la mitjana de temporada; set queden per sota.</p></div>
-          <div class="call"><strong>73,5 punts de mitjana en les victòries i 59,9 en les derrotes.</strong><p>Són mitjanes descriptives dels 13 resultats, no un llindar que garanteixi guanyar: a la J2 van perdre amb 77 punts i a la J13 van guanyar amb 66.</p></div>
-          <div class="call"><strong>Els últims sis mantenen una anotació mitjana semblant a la global.</strong><p>66,7 punts per partit, amb oscil·lacions entre 56 i 84. La seqüència no mostra un augment sostingut de l’anotació.</p></div>
+          <div class="call"><strong>Balanç proper al 50%.</strong><p>Una victòria menys que derrotes i un diferencial acumulat pràcticament neutre. En els últims sis partits hi ha dos marges de fins a 3 punts i quatre de 12 a 22 punts.</p></div>
+          <div class="call"><strong>Mateix balanç que el CENG.</strong><p>Tots dos sumen 6–7; el Boet figura 5è i el CENG 6è a la captura. El criteri de desempat no hi consta.</p></div>
+          <div class="call warn"><strong>Perfil tàctic pendent.</strong><p>Les estadístiques identifiquen referències individuals, però no confirmen el ritme, les posicions ni els sistemes de joc. Calen vídeo o observacions per preparar el pla de partit.</p></div>
+        </div>
+
+        <h4>Referències individuals per preparar el partit</h4><div class="callouts">
+          <div class="call"><strong>#14 Martina Caballero i #17 Abril Llorens: continuïtat en 13 partits.</strong><p>Caballero és la jugadora amb més minuts (26:45), amb 8,5 punts i 1,1 triples per partit. Llorens aporta 8,3 punts, 3,2 cistelles de dos i 3,5 intents de tir lliure en 22:55.</p></div>
+          <div class="call warn"><strong>#2 Jana Trevino: 11,3 punts, però només 4 partits.</strong><p>És la mitjana anotadora més alta de la captura, amb 1,3 triples en 17:49. Confirmar si està convocada; la mostra és més petita que la de les jugadores amb 13 partits.</p></div>
+          <div class="call"><strong>Referències de triple: #11 Garrido, #2 Trevino, #14 Caballero i #7 Parias.</strong><p>Garrido i Trevino figuren amb 1,3 triples convertits per partit; Caballero amb 1,1 i Parias amb 0,9. Són dades de cistelles convertides, no d’encert: falta el nombre d’intents.</p></div>
+          <div class="call"><strong>#28 Fanta Danfakha i #4 Laura Pizarro: aportació regular.</strong><p>Totes dues han disputat els 13 partits. Danfakha suma 7,4 punts i 2,8 cistelles de dos en 17:40; Pizarro, 7,0 punts i 1,5 tirs lliures convertits en 21:13.</p></div>
+          <div class="call"><strong>Tirs lliures: diferenciar volum i encert individual.</strong><p>#77 Nina Lopez té 3,6 intents per partit i un 32%; #17 Llorens, 3,5 i un 40%; #22 Astrid Guiot, 3,0 i un 59%. #15 Nuria Provinciales figura amb un 80%, però només 0,4 intents per partit: no extrapolar aquest percentatge sense considerar el volum.</p></div>
         </div>
       </article>
-      <article class="panel full">
-        <h3>Estadístiques dels 13 partits</h3><p class="sub">Estadístiques pròpies · Ordre cronològic de joc · Font: captura facilitada. PF i PC són els punts del Boet i del rival; T2C i T3C, cistelles convertides; TLC i TLI, tirs lliures convertits i intentats; FC, faltes comeses.</p>
+<article id="section-7" class="panel"><h3>Pla de partit JBF</h3><p class="sub">Proposta inicial basada en estadístiques, pendent de validar amb vídeo, convocatòria i criteri de l’staff.</p><div class="plan"><div><h4>Objectius defensius</h4><ul><li>Identificar Caballero (#14), Llorens (#17) i, si està convocada, Trevino (#2).</li><li>Vigilar les referències de triple sense deduir-ne l’encert a partir de les conversions.</li><li>Preparar emparellaments i ajudes després de veure com generen les finalitzacions.</li></ul></div><div><h4>Objectius ofensius</h4><ul><li>Pendent d’identificar amb vídeo la defensa, les ajudes i la resposta al bloqueig directe del Boet.</li><li>Fixar els objectius de ritme i selecció de tir amb les dades actualitzades del JBF.</li></ul></div><div><h4>Riscos</h4><ul><li>Respectar els pics de triple: han arribat a 10 conversions en dos partits.</li><li>No generalitzar el 46,5% en tirs lliures a totes les jugadores.</li><li>No donar per feta una baixada al P4: la mitjana és 16,2 PF i 16,2 PC.</li></ul></div></div></article>
+<article id="section-8" class="panel">
+        <h3>Estadístiques per partit</h3><p class="sub">Estadístiques pròpies · Ordre cronològic de joc · Font: captura facilitada. PF i PC són els punts del Boet i del rival; T2C i T3C, cistelles convertides; TLC i TLI, tirs lliures convertits i intentats; FC, faltes comeses.</p>
         <div class="table-wrap" role="region" aria-label="Estadístiques dels 13 partits del Boet" tabindex="0">
-          <table class="standings season-games"><thead><tr><th scope="col">Rival</th><th scope="col">J</th><th scope="col">Data</th><th scope="col">Condició</th><th scope="col">PF</th><th scope="col">PC</th><th scope="col">T2C</th><th scope="col">T3C</th><th scope="col">TLC</th><th scope="col">TLI</th><th scope="col">TL%</th><th scope="col">FC</th><th scope="col">+/−</th></tr></thead><tbody>
+          <div class="table-wrap"><table class="standings season-games"><thead><tr><th scope="col">Rival</th><th scope="col">J</th><th scope="col">Data</th><th scope="col">Condició</th><th scope="col">PF</th><th scope="col">PC</th><th scope="col">T2C</th><th scope="col">T3C</th><th scope="col">TLC</th><th scope="col">TLI</th><th scope="col">TL%</th><th scope="col">FC</th><th scope="col">+/−</th></tr></thead><tbody>
             <tr><th scope="row">CB. Cornellà B</th><td>J1</td><td>06/09/2026</td><td>Fora</td><td class="num">56</td><td class="num">67</td><td class="num">20</td><td class="num">4</td><td class="num">4</td><td class="num">16</td><td class="num">25%</td><td class="num">24</td><td class="num negative">−11</td></tr>
             <tr><th scope="row">C.B. Prat - Montibello</th><td>J2</td><td>12/09/2026</td><td>Casa</td><td class="num">77</td><td class="num">80</td><td class="num">19</td><td class="num">10</td><td class="num">9</td><td class="num">18</td><td class="num">50%</td><td class="num">20</td><td class="num negative">−3</td></tr>
             <tr><th scope="row">C.B Grup Barna B</th><td>J3</td><td>20/09/2026</td><td>Fora</td><td class="num">53</td><td class="num">63</td><td class="num">15</td><td class="num">3</td><td class="num">14</td><td class="num">37</td><td class="num">38%</td><td class="num">16</td><td class="num negative">−10</td></tr>
@@ -173,7 +137,7 @@
             <tr><th scope="row">Marine Capital Jet Terrassa U17</th><td>J12</td><td>22/11/2026</td><td>Casa</td><td class="num">62</td><td class="num">64</td><td class="num">23</td><td class="num">4</td><td class="num">4</td><td class="num">11</td><td class="num">36%</td><td class="num">18</td><td class="num negative">−2</td></tr>
             <tr><th scope="row">BAM U17</th><td>J13</td><td>28/11/2026</td><td>Fora</td><td class="num">66</td><td class="num">52</td><td class="num">14</td><td class="num">9</td><td class="num">11</td><td class="num">23</td><td class="num">48%</td><td class="num">24</td><td class="num positive">+14</td></tr>
           </tbody><tfoot><tr><th scope="row" colspan="4">Totals · 6 victòries i 7 derrotes</th><td class="num">860</td><td class="num">859</td><td class="num">243</td><td class="num">80</td><td class="num">134</td><td class="num">288</td><td class="num">47%</td><td class="num">260</td><td class="num">+1</td></tr>
-          <tr><th scope="row" colspan="4">Mitjana per partit</th><td class="num">66,2</td><td class="num">66,1</td><td class="num">18,7</td><td class="num">6,2</td><td class="num">10,3</td><td class="num">22,2</td><td class="num">46,5%</td><td class="num">20,0</td><td class="num">+0,1</td></tr></tfoot></table>
+          <tr><th scope="row" colspan="4">Mitjana per partit</th><td class="num">66,2</td><td class="num">66,1</td><td class="num">18,7</td><td class="num">6,2</td><td class="num">10,3</td><td class="num">22,2</td><td class="num">46,5%</td><td class="num">20,0</td><td class="num">+0,1</td></tr></tfoot></table></div>
         </div>
         <p class="sub">TL% per partit arrodonit a la unitat, com a la font. El 46,5% de temporada es calcula amb 134/288; no és la mitjana simple dels percentatges dels partits.</p>
         <div class="callouts">
@@ -182,49 +146,10 @@
           <div class="call"><strong>20 faltes comeses per partit.</strong><p>Màxim de 29 contra Cornellà a la J8 i mínim de 10 contra Barna a la J10. Falta el detall individual per identificar problemes de faltes en la rotació.</p></div>
         </div>
       </article>
-      <article class="panel full">
-        <h3>Contra cada rival</h3><p class="sub">Balanç i mitjanes per partit. Font: captura facilitada, contrastada amb els 13 resultats. Seqüència del més antic al més recent: V = victòria; D = derrota.</p>
-        <div class="table-wrap" role="region" aria-label="Balanç del Boet contra cada rival" tabindex="0">
-          <table class="standings opponent-stats"><thead><tr><th scope="col">Rival</th><th scope="col" class="num">PJ</th><th scope="col" class="num">V–D</th><th scope="col" class="num">PF</th><th scope="col" class="num">PC</th><th scope="col" class="num">+/−</th><th scope="col">Resultats</th></tr></thead><tbody>
-            <tr><th scope="row">CB. Cornellà B</th><td class="num">2</td><td class="num">1–1</td><td class="num">62,5</td><td class="num">66,5</td><td class="num negative">−4,0</td><td>D · V</td></tr>
-            <tr><th scope="row">C.B. Prat - Montibello</th><td class="num">2</td><td class="num">0–2</td><td class="num">70,0</td><td class="num">81,5</td><td class="num negative">−11,5</td><td>D · D</td></tr>
-            <tr><th scope="row">C.B Grup Barna B</th><td class="num">2</td><td class="num">0–2</td><td class="num">54,5</td><td class="num">65,5</td><td class="num negative">−11,0</td><td>D · D</td></tr>
-            <tr><th scope="row">BC Torroella U17</th><td class="num">2</td><td class="num">2–0</td><td class="num">76,5</td><td class="num">53,0</td><td class="num positive">+23,5</td><td>V · V</td></tr>
-            <tr><th scope="row">Marine Capital Jet Terrassa U17</th><td class="num">2</td><td class="num">0–2</td><td class="num">57,0</td><td class="num">66,5</td><td class="num negative">−9,5</td><td>D · D</td></tr>
-            <tr><th scope="row">Bàsquet Ateneu Montserrat</th><td class="num">2</td><td class="num">2–0</td><td class="num">73,5</td><td class="num">62,0</td><td class="num positive">+11,5</td><td>V · V</td></tr>
-            <tr><th scope="row">CENG Tallers Cardenyes</th><td class="num">1</td><td class="num">1–0</td><td class="num">72,0</td><td class="num">69,0</td><td class="num positive">+3,0</td><td>V</td></tr>
-          </tbody></table>
-        </div>
-        <p class="sub">Bàsquet Ateneu Montserrat i BAM U17 s’agrupen com el mateix rival, segons la captura. Els noms originals es mantenen a la taula partit a partit.</p>
-        <div class="callouts">
-          <div class="call"><strong>Quatre de les sis victòries, contra Torroella i BAM.</strong><p>Balanç de 2–0 contra cadascun: +23,5 punts per partit davant Torroella i +11,5 davant BAM. Les altres dues victòries són contra Cornellà i CENG.</p></div>
-          <div class="call"><strong>0–6 contra Prat, Barna i Terrassa.</strong><p>Dues derrotes davant cadascun. Contra Prat concedeixen 81,5 punts de mitjana; contra Barna i Terrassa anoten 54,5 i 57,0, respectivament. Aquestes diferències descriuen els resultats, però cal vídeo per explicar-ne les causes.</p></div>
-          <div class="call"><strong>Cornellà: 1–1. CENG: una victòria ajustada.</strong><p>Contra Cornellà passen del 56–67 al 69–66. L’únic enfrontament amb CENG acaba 72–69 a fora: mostra d’un sol partit, insuficient per establir una superioritat sostinguda.</p></div>
-        </div>
-      </article>
-      <article class="panel full">
-        <h3>Classificació del grup</h3>
-        <div class="table-wrap" role="region" aria-label="Classificació a la jornada 14" tabindex="0">
-          <table class="standings">
-            <caption>Jornada 14 · Alguns equips tenen partits pendents. Font: captura facilitada.</caption>
-            <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col" class="num">J</th><th scope="col" class="num">G</th><th scope="col" class="num">P</th><th scope="col" class="num">PF</th><th scope="col" class="num">PC</th><th scope="col" class="num">Punts</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><th scope="row">C.B Grup Barna B</th><td class="num">13</td><td class="num">9</td><td class="num">4</td><td class="num">800</td><td class="num">705</td><td class="num">22</td></tr>
-              <tr><td>2</td><th scope="row">CB. Cornellà B</th><td class="num">13</td><td class="num">9</td><td class="num">4</td><td class="num">873</td><td class="num">793</td><td class="num">22</td></tr>
-              <tr><td>3</td><th scope="row">Marine Capital Jet Terrassa U17</th><td class="num">12</td><td class="num">8</td><td class="num">4</td><td class="num">745</td><td class="num">660</td><td class="num">20</td></tr>
-              <tr><td>4</td><th scope="row">C.B. Prat - Montibello</th><td class="num">13</td><td class="num">7</td><td class="num">6</td><td class="num">826</td><td class="num">726</td><td class="num">20</td></tr>
-              <tr class="boet"><td>5</td><th scope="row">CB Boet Mataró 2010</th><td class="num">13</td><td class="num">6</td><td class="num">7</td><td class="num">860</td><td class="num">859</td><td class="num">19</td></tr>
-              <tr><td>6</td><th scope="row">CENG Tallers Cardenyes</th><td class="num">13</td><td class="num">6</td><td class="num">7</td><td class="num">815</td><td class="num">777</td><td class="num">19</td></tr>
-              <tr><td>7</td><th scope="row">BC Torroella U17</th><td class="num">13</td><td class="num">3</td><td class="num">10</td><td class="num">624</td><td class="num">928</td><td class="num">16</td></tr>
-              <tr><td>8</td><th scope="row">BAM U17</th><td class="num">12</td><td class="num">3</td><td class="num">9</td><td class="num">630</td><td class="num">725</td><td class="num">15</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-      <article class="panel full">
-        <h3>Plantilla i estadístiques individuals</h3><p class="sub">Mitjanes per partit disputat per cada jugadora, ordenades per punts. Font: captura facilitada. PJ: partits jugats; MIN: minuts; PTS: punts; T2C/T3C: cistelles convertides; TLC/TLI: tirs lliures convertits/intentats; FC: faltes comeses; +/−: diferencial amb la jugadora a pista.</p>
+<article id="section-9" class="panel">
+        <h3>Jugadores clau</h3><p class="sub">Mitjanes per partit disputat per cada jugadora, ordenades per punts. Font: captura facilitada. PJ: partits jugats; MIN: minuts; PTS: punts; T2C/T3C: cistelles convertides; TLC/TLI: tirs lliures convertits/intentats; FC: faltes comeses; +/−: diferencial amb la jugadora a pista.</p>
         <div class="table-wrap" role="region" aria-label="Estadístiques individuals del Boet" tabindex="0">
-          <table class="standings player-stats"><thead><tr><th scope="col">#</th><th scope="col">Jugadora</th><th scope="col">PJ</th><th scope="col">MIN</th><th scope="col">PTS</th><th scope="col">T2C</th><th scope="col">T3C</th><th scope="col">TLC</th><th scope="col">TLI</th><th scope="col">TL%</th><th scope="col">FC</th><th scope="col">+/−</th></tr></thead><tbody>
+          <div class="table-wrap"><table class="standings player-stats"><thead><tr><th scope="col">#</th><th scope="col">Jugadora</th><th scope="col">PJ</th><th scope="col">MIN</th><th scope="col">PTS</th><th scope="col">T2C</th><th scope="col">T3C</th><th scope="col">TLC</th><th scope="col">TLI</th><th scope="col">TL%</th><th scope="col">FC</th><th scope="col">+/−</th></tr></thead><tbody>
             <tr><td>2</td><th scope="row">Jana Trevino Oller</th><td class="num">4</td><td class="num">17:49</td><td class="num">11,3</td><td class="num">3,5</td><td class="num">1,3</td><td class="num">0,5</td><td class="num">1,5</td><td class="num">33%</td><td class="num">2,3</td><td class="num negative">−1,8</td></tr>
             <tr><td>14</td><th scope="row">Martina Caballero Mañosa</th><td class="num">13</td><td class="num">26:45</td><td class="num">8,5</td><td class="num">1,9</td><td class="num">1,1</td><td class="num">1,4</td><td class="num">2,9</td><td class="num">47%</td><td class="num">2,1</td><td class="num negative">−0,1</td></tr>
             <tr><td>17</td><th scope="row">Abril Llorens Gonzalez</th><td class="num">13</td><td class="num">22:55</td><td class="num">8,3</td><td class="num">3,2</td><td class="num">0,2</td><td class="num">1,4</td><td class="num">3,5</td><td class="num">40%</td><td class="num">1,2</td><td class="num positive">+1,5</td></tr>
@@ -240,21 +165,99 @@
             <tr><td>55</td><th scope="row">Martina Peinado Zubko</th><td class="num">2</td><td class="num">10:45</td><td class="num">3,5</td><td class="num">1,0</td><td class="num">0,5</td><td class="num">0,0</td><td class="num">0,0</td><td class="num">0%</td><td class="num">3,0</td><td class="num negative">−3,0</td></tr>
             <tr><td>13</td><th scope="row">Jana Marques Fernandez</th><td class="num">1</td><td class="num">09:01</td><td class="num">2,0</td><td class="num">1,0</td><td class="num">0,0</td><td class="num">0,0</td><td class="num">0,0</td><td class="num">0%</td><td class="num">1,0</td><td class="num negative">−2,0</td></tr>
             <tr><td>13</td><th scope="row">Gal·la Miracle Conejero</th><td class="num">6</td><td class="num">09:48</td><td class="num">1,5</td><td class="num">0,2</td><td class="num">0,2</td><td class="num">0,7</td><td class="num">1,0</td><td class="num">67%</td><td class="num">0,8</td><td class="num positive">+0,2</td></tr>
-          </tbody><tfoot><tr><th scope="row" colspan="2">Total equip · mitjanes</th><td class="num">13</td><td class="num">200:00</td><td class="num">66,2</td><td class="num">18,7</td><td class="num">6,2</td><td class="num">10,3</td><td class="num">22,2</td><td class="num">47%</td><td class="num">20,0</td><td class="num">+0,1</td></tr></tfoot></table>
+          </tbody><tfoot><tr><th scope="row" colspan="2">Total equip · mitjanes</th><td class="num">13</td><td class="num">200:00</td><td class="num">66,2</td><td class="num">18,7</td><td class="num">6,2</td><td class="num">10,3</td><td class="num">22,2</td><td class="num">47%</td><td class="num">20,0</td><td class="num">+0,1</td></tr></tfoot></table></div>
         </div>
         <p class="sub">Les mitjanes individuals tenen denominadors diferents i estan arrodonides: no s’han de sumar per reconstruir la mitjana d’equip. El TL% es transcriu de la font; un 0% amb 0,0 intents no aporta informació d’encert. El +/− depèn també de les companyes i rivals a pista.</p>
         <p class="sub">La captura assigna el dorsal 13 tant a Jana Marques Fernandez com a Gal·la Miracle Conejero. Es mantenen les dues entrades i cal confirmar els dorsals de la convocatòria.</p>
       </article>
-      <article class="panel full">
-        <h3>Referències individuals per preparar el partit</h3><div class="callouts">
-          <div class="call"><strong>#14 Martina Caballero i #17 Abril Llorens: continuïtat en 13 partits.</strong><p>Caballero és la jugadora amb més minuts (26:45), amb 8,5 punts i 1,1 triples per partit. Llorens aporta 8,3 punts, 3,2 cistelles de dos i 3,5 intents de tir lliure en 22:55.</p></div>
-          <div class="call warn"><strong>#2 Jana Trevino: 11,3 punts, però només 4 partits.</strong><p>És la mitjana anotadora més alta de la captura, amb 1,3 triples en 17:49. Confirmar si està convocada; la mostra és més petita que la de les jugadores amb 13 partits.</p></div>
-          <div class="call"><strong>Referències de triple: #11 Garrido, #2 Trevino, #14 Caballero i #7 Parias.</strong><p>Garrido i Trevino figuren amb 1,3 triples convertits per partit; Caballero amb 1,1 i Parias amb 0,9. Són dades de cistelles convertides, no d’encert: falta el nombre d’intents.</p></div>
-          <div class="call"><strong>#28 Fanta Danfakha i #4 Laura Pizarro: aportació regular.</strong><p>Totes dues han disputat els 13 partits. Danfakha suma 7,4 punts i 2,8 cistelles de dos en 17:40; Pizarro, 7,0 punts i 1,5 tirs lliures convertits en 21:13.</p></div>
-          <div class="call"><strong>Tirs lliures: diferenciar volum i encert individual.</strong><p>#77 Nina Lopez té 3,6 intents per partit i un 32%; #17 Llorens, 3,5 i un 40%; #22 Astrid Guiot, 3,0 i un 59%. #15 Nuria Provinciales figura amb un 80%, però només 0,4 intents per partit: no extrapolar aquest percentatge sense considerar el volum.</p></div>
+<article id="section-10" class="panel">
+        <h3>Rendiment situacional</h3><p class="sub">Mitjanes per partit segons el context. Dades de la captura contrastades amb els 13 resultats.</p>
+        <div class="table-wrap" role="region" aria-label="Rendiment situacional del Boet" tabindex="0">
+          <div class="table-wrap"><table class="standings situational"><thead><tr><th scope="col">Context</th><th scope="col" class="num">PJ</th><th scope="col" class="num">V–D</th><th scope="col" class="num">PF</th><th scope="col" class="num">PC</th><th scope="col" class="num">+/−</th></tr></thead><tbody>
+            <tr><th scope="row">Temporada completa</th><td class="num">13</td><td class="num">6–7</td><td class="num">66,2</td><td class="num">66,1</td><td class="num positive">+0,1</td></tr>
+            <tr><th scope="row">Com a local</th><td class="num">6</td><td class="num">3–3</td><td class="num">69,0</td><td class="num">65,7</td><td class="num positive">+3,3</td></tr>
+            <tr><th scope="row">Com a visitant</th><td class="num">7</td><td class="num">3–4</td><td class="num">63,7</td><td class="num">66,4</td><td class="num negative">−2,7</td></tr>
+            <tr><th scope="row">En victòries</th><td class="num">6</td><td class="num">6–0</td><td class="num">73,5</td><td class="num">60,8</td><td class="num positive">+12,7</td></tr>
+            <tr><th scope="row">En derrotes</th><td class="num">7</td><td class="num">0–7</td><td class="num">59,9</td><td class="num">70,6</td><td class="num negative">−10,7</td></tr>
+            <tr><th scope="row">Partits ajustats (marge de fins a 5)</th><td class="num">4</td><td class="num">2–2</td><td class="num">70,0</td><td class="num">69,8</td><td class="num positive">+0,3</td></tr>
+            <tr><th scope="row">Partits amb marge superior a 15</th><td class="num">4</td><td class="num">2–2</td><td class="num">67,0</td><td class="num">64,5</td><td class="num positive">+2,5</td></tr>
+          </tbody></table></div>
+        </div>
+        <p class="sub">El diferencial es calcula abans d’arrodonir. Per això, en els partits ajustats, 70,0 − 69,8 no reprodueix exactament el +0,3 publicat.</p>
+        <div class="call"><strong>Més anotació a casa; balanç equilibrat en finals ajustats.</strong><p>A casa anoten 69,0 punts, davant dels 63,7 a fora. En els quatre partits resolts per un màxim de 5 punts tenen un balanç de 2–2: aquesta mostra no indica un domini dels finals ajustats.</p></div>
+      </article>
+<article id="section-11" class="panel half">
+        <h3>Punts per quart</h3><p class="sub">Mitjanes de punts a favor i en contra transcrites de la captura.</p>
+        <div class="table-wrap"><table class="quarter-stats"><thead><tr><th scope="col">Quart</th><th scope="col" class="num">PF</th><th scope="col" class="num">PC</th></tr></thead><tbody>
+          <tr><th scope="row">P1</th><td class="num">15,9</td><td class="num">16,2</td></tr>
+          <tr><th scope="row">P2</th><td class="num">18,3</td><td class="num">17,8</td></tr>
+          <tr><th scope="row">P3</th><td class="num">15,7</td><td class="num">16,0</td></tr>
+          <tr><th scope="row">P4</th><td class="num">16,2</td><td class="num">16,2</td></tr>
+        </tbody></table></div>
+        <p class="sub">Valors arrodonits a una decimal: la suma dels quarts pot diferir de la mitjana global. Encara falten els parcials de cada partit per valorar-ne la regularitat.</p>
+        <div class="call"><strong>El segon quart és el de més anotació.</strong><p>P2 registra 18,3 PF i 17,8 PC. P1 i P3 tenen lleugers desavantatges; P4 queda igualat a 16,2. Aquestes mitjanes no mostren una caiguda específica al tram final.</p></div>
+      </article>
+<article id="section-12" class="panel half">
+        <h3>Marges de partit</h3><p class="sub">13 partits · 6 victòries i 7 derrotes.</p>
+        <div class="table-wrap"><table class="margin-stats"><thead><tr><th scope="col">Resultat i marge</th><th scope="col" class="num">Partits</th></tr></thead><tbody>
+          <tr><th scope="row">Derrota per més de 15</th><td class="num">2</td></tr>
+          <tr><th scope="row">Derrota per 6–15</th><td class="num">3</td></tr>
+          <tr><th scope="row">Derrota per 1–5</th><td class="num">2</td></tr>
+          <tr><th scope="row">Victòria per 1–5</th><td class="num">2</td></tr>
+          <tr><th scope="row">Victòria per 6–15</th><td class="num">2</td></tr>
+          <tr><th scope="row">Victòria per més de 15</th><td class="num">2</td></tr>
+        </tbody></table></div>
+        <div class="call"><strong>El diferencial global gairebé neutre amaga marges diversos.</strong><p>Quatre partits es resolen per 5 punts o menys, cinc per 6–15 i quatre per més de 15. No tots els partits han estat ajustats.</p></div>
+      </article>
+<article id="section-13" class="panel">
+        <h3>Contra cada rival</h3><p class="sub">Balanç i mitjanes per partit. Font: captura facilitada, contrastada amb els 13 resultats. Seqüència del més antic al més recent: V = victòria; D = derrota.</p>
+        <div class="table-wrap" role="region" aria-label="Balanç del Boet contra cada rival" tabindex="0">
+          <div class="table-wrap"><table class="standings opponent-stats"><thead><tr><th scope="col">Rival</th><th scope="col" class="num">PJ</th><th scope="col" class="num">V–D</th><th scope="col" class="num">PF</th><th scope="col" class="num">PC</th><th scope="col" class="num">+/−</th><th scope="col">Resultats</th></tr></thead><tbody>
+            <tr><th scope="row">CB. Cornellà B</th><td class="num">2</td><td class="num">1–1</td><td class="num">62,5</td><td class="num">66,5</td><td class="num negative">−4,0</td><td>D · V</td></tr>
+            <tr><th scope="row">C.B. Prat - Montibello</th><td class="num">2</td><td class="num">0–2</td><td class="num">70,0</td><td class="num">81,5</td><td class="num negative">−11,5</td><td>D · D</td></tr>
+            <tr><th scope="row">C.B Grup Barna B</th><td class="num">2</td><td class="num">0–2</td><td class="num">54,5</td><td class="num">65,5</td><td class="num negative">−11,0</td><td>D · D</td></tr>
+            <tr><th scope="row">BC Torroella U17</th><td class="num">2</td><td class="num">2–0</td><td class="num">76,5</td><td class="num">53,0</td><td class="num positive">+23,5</td><td>V · V</td></tr>
+            <tr><th scope="row">Marine Capital Jet Terrassa U17</th><td class="num">2</td><td class="num">0–2</td><td class="num">57,0</td><td class="num">66,5</td><td class="num negative">−9,5</td><td>D · D</td></tr>
+            <tr><th scope="row">Bàsquet Ateneu Montserrat</th><td class="num">2</td><td class="num">2–0</td><td class="num">73,5</td><td class="num">62,0</td><td class="num positive">+11,5</td><td>V · V</td></tr>
+            <tr><th scope="row">CENG Tallers Cardenyes</th><td class="num">1</td><td class="num">1–0</td><td class="num">72,0</td><td class="num">69,0</td><td class="num positive">+3,0</td><td>V</td></tr>
+          </tbody></table></div>
+        </div>
+        <p class="sub">Bàsquet Ateneu Montserrat i BAM U17 s’agrupen com el mateix rival, segons la captura. Els noms originals es mantenen a la taula partit a partit.</p>
+        <div class="callouts">
+          <div class="call"><strong>Quatre de les sis victòries, contra Torroella i BAM.</strong><p>Balanç de 2–0 contra cadascun: +23,5 punts per partit davant Torroella i +11,5 davant BAM. Les altres dues victòries són contra Cornellà i CENG.</p></div>
+          <div class="call"><strong>0–6 contra Prat, Barna i Terrassa.</strong><p>Dues derrotes davant cadascun. Contra Prat concedeixen 81,5 punts de mitjana; contra Barna i Terrassa anoten 54,5 i 57,0, respectivament. Aquestes diferències descriuen els resultats, però cal vídeo per explicar-ne les causes.</p></div>
+          <div class="call"><strong>Cornellà: 1–1. CENG: una victòria ajustada.</strong><p>Contra Cornellà passen del 56–67 al 69–66. L’únic enfrontament amb CENG acaba 72–69 a fora: mostra d’un sol partit, insuficient per establir una superioritat sostinguda.</p></div>
         </div>
       </article>
-      <article class="panel full">
+<article id="section-14" class="panel">
+        <h3>Dades confirmades</h3><p class="sub">Acumulat de 13 partits a la classificació de la jornada 14.</p>
+        <div class="table-wrap"><table><tbody>
+          <tr><th scope="row">Victòries</th><td class="num">6 (46,2%)</td></tr>
+          <tr><th scope="row">Derrotes</th><td class="num">7</td></tr>
+          <tr><th scope="row">Punts a favor</th><td class="num">860 · 66,2 per partit</td></tr>
+          <tr><th scope="row">Punts en contra</th><td class="num">859 · 66,1 per partit</td></tr>
+          <tr><th scope="row">Diferencial</th><td class="num">+1 total · +0,1 per partit</td></tr>
+        </tbody></table></div>
+      </article>
+<article id="section-15" class="panel">
+        <h3>Balanç de la temporada</h3><p class="sub">Font: captura del balanç facilitada · 13 partits jugats.</p>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Àmbit</th><th scope="col" class="num">Balanç / resultat</th><th scope="col" class="num">Diferencial</th></tr></thead><tbody>
+          <tr><th scope="row">Casa</th><td class="num">3–3</td><td class="num">+3,3 per partit</td></tr>
+          <tr><th scope="row">Fora</th><td class="num">3–4</td><td class="num">−2,7 per partit</td></tr>
+          <tr><th scope="row">Millor marge · BC Torroella U17</th><td class="num">69–44</td><td class="num positive">+25</td></tr>
+          <tr><th scope="row">Pitjor marge · C.B. Prat - Montibello</th><td class="num">63–83</td><td class="num negative">−20</td></tr>
+        </tbody></table></div>
+      </article>
+<article id="section-16" class="panel">
+        <h3>Evolució anotadora per partit</h3><p class="sub">Punts a favor (PF) · Ordre cronològic de joc: la J9 precedeix la J8. V: victòria; D: derrota. La línia discontínua marca la mitjana de temporada de 66,2 punts.</p>
+        <div class="table-wrap" role="region" aria-label="Gràfic de punts per partit, desplaçable horitzontalment" tabindex="0"><svg class="points-chart" viewBox="0 0 1100 370" role="img" aria-labelledby="points-title points-desc" xmlns="http://www.w3.org/2000/svg"><title id="points-title">Punts anotats pel Boet en els 13 partits</title><desc id="points-desc">Ordre de joc: J1: 56 punts, derrota; J2: 77 punts, derrota; J3: 53 punts, derrota; J4: 69 punts, victòria; J5: 52 punts, derrota; J6: 81 punts, victòria; J7: 72 punts, victòria; J9: 63 punts, derrota; J8: 69 punts, victòria; J10: 56 punts, derrota; J11: 84 punts, victòria; J12: 62 punts, derrota; J13: 66 punts, victòria. Mitjana de temporada: 66,2 punts.</desc><line x1="50" y1="310" x2="1090" y2="310" stroke="#dce5ec"/><text x="40" y="314" text-anchor="end" fill="#64717e" font-size="13">0</text><line x1="50" y1="260" x2="1090" y2="260" stroke="#dce5ec"/><text x="40" y="264" text-anchor="end" fill="#64717e" font-size="13">20</text><line x1="50" y1="210" x2="1090" y2="210" stroke="#dce5ec"/><text x="40" y="214" text-anchor="end" fill="#64717e" font-size="13">40</text><line x1="50" y1="160" x2="1090" y2="160" stroke="#dce5ec"/><text x="40" y="164" text-anchor="end" fill="#64717e" font-size="13">60</text><line x1="50" y1="110" x2="1090" y2="110" stroke="#dce5ec"/><text x="40" y="114" text-anchor="end" fill="#64717e" font-size="13">80</text><line x1="50" y1="60" x2="1090" y2="60" stroke="#dce5ec"/><text x="40" y="64" text-anchor="end" fill="#64717e" font-size="13">100</text><g><title>J1 · 06/09/2026 · CB. Cornellà B · 56–67</title><rect x="65" y="170" width="56" height="140" rx="2" fill="#075a9a"/><text x="93" y="162" text-anchor="middle" font-size="14" fill="#263544">56</text><text x="93" y="333" text-anchor="middle" font-size="14" fill="#263544">J1</text><rect x="83" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="93" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J2 · 12/09/2026 · C.B. Prat - Montibello · 77–80</title><rect x="144" y="117.5" width="56" height="192.5" rx="2" fill="#075a9a"/><text x="172" y="109.5" text-anchor="middle" font-size="14" fill="#263544">77</text><text x="172" y="333" text-anchor="middle" font-size="14" fill="#263544">J2</text><rect x="162" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="172" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J3 · 20/09/2026 · C.B Grup Barna B · 53–63</title><rect x="223" y="177.5" width="56" height="132.5" rx="2" fill="#075a9a"/><text x="251" y="169.5" text-anchor="middle" font-size="14" fill="#263544">53</text><text x="251" y="333" text-anchor="middle" font-size="14" fill="#263544">J3</text><rect x="241" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="251" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J4 · 26/09/2026 · BC Torroella U17 · 69–44</title><rect x="302" y="137.5" width="56" height="172.5" rx="2" fill="#075a9a"/><text x="330" y="129.5" text-anchor="middle" font-size="14" fill="#263544">69</text><text x="330" y="333" text-anchor="middle" font-size="14" fill="#263544">J4</text><rect x="320" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="330" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J5 · 04/10/2026 · Marine Capital Jet Terrassa U17 · 52–69</title><rect x="381" y="180" width="56" height="130" rx="2" fill="#075a9a"/><text x="409" y="172" text-anchor="middle" font-size="14" fill="#263544">52</text><text x="409" y="333" text-anchor="middle" font-size="14" fill="#263544">J5</text><rect x="399" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="409" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J6 · 11/10/2026 · Bàsquet Ateneu Montserrat · 81–72</title><rect x="460" y="107.5" width="56" height="202.5" rx="2" fill="#075a9a"/><text x="488" y="99.5" text-anchor="middle" font-size="14" fill="#263544">81</text><text x="488" y="333" text-anchor="middle" font-size="14" fill="#263544">J6</text><rect x="478" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="488" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J7 · 17/10/2026 · CENG Tallers Cardenyes · 72–69</title><rect x="539" y="130" width="56" height="180" rx="2" fill="#075a9a"/><text x="567" y="122" text-anchor="middle" font-size="14" fill="#263544">72</text><text x="567" y="333" text-anchor="middle" font-size="14" fill="#263544">J7</text><rect x="557" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="567" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J9 · 31/10/2026 · C.B. Prat - Montibello · 63–83</title><rect x="618" y="152.5" width="56" height="157.5" rx="2" fill="#075a9a"/><text x="646" y="144.5" text-anchor="middle" font-size="14" fill="#263544">63</text><text x="646" y="333" text-anchor="middle" font-size="14" fill="#263544">J9</text><rect x="636" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="646" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J8 · 01/11/2026 · CB. Cornellà B · 69–66</title><rect x="697" y="137.5" width="56" height="172.5" rx="2" fill="#075a9a"/><text x="725" y="129.5" text-anchor="middle" font-size="14" fill="#263544">69</text><text x="725" y="333" text-anchor="middle" font-size="14" fill="#263544">J8</text><rect x="715" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="725" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J10 · 07/11/2026 · C.B Grup Barna B · 56–68</title><rect x="776" y="170" width="56" height="140" rx="2" fill="#075a9a"/><text x="804" y="162" text-anchor="middle" font-size="14" fill="#263544">56</text><text x="804" y="333" text-anchor="middle" font-size="14" fill="#263544">J10</text><rect x="794" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="804" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J11 · 14/11/2026 · BC Torroella U17 · 84–62</title><rect x="855" y="100" width="56" height="210" rx="2" fill="#075a9a"/><text x="883" y="92" text-anchor="middle" font-size="14" fill="#263544">84</text><text x="883" y="333" text-anchor="middle" font-size="14" fill="#263544">J11</text><rect x="873" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="883" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><g><title>J12 · 22/11/2026 · Marine Capital Jet Terrassa U17 · 62–64</title><rect x="934" y="155" width="56" height="155" rx="2" fill="#075a9a"/><text x="962" y="147" text-anchor="middle" font-size="14" fill="#263544">62</text><text x="962" y="333" text-anchor="middle" font-size="14" fill="#263544">J12</text><rect x="952" y="340" width="20" height="21" rx="3" fill="#c43838"/><text x="962" y="355" text-anchor="middle" font-size="14" fill="#fff">D</text></g><g><title>J13 · 28/11/2026 · BAM U17 · 66–52</title><rect x="1013" y="145" width="56" height="165" rx="2" fill="#075a9a"/><text x="1041" y="137" text-anchor="middle" font-size="14" fill="#263544">66</text><text x="1041" y="333" text-anchor="middle" font-size="14" fill="#263544">J13</text><rect x="1031" y="340" width="20" height="21" rx="3" fill="#198754"/><text x="1041" y="355" text-anchor="middle" font-size="14" fill="#fff">V</text></g><line x1="50" y1="144.61538461538458" x2="1090" y2="144.61538461538458" stroke="#b06b00" stroke-width="2" stroke-dasharray="7 5"/></svg></div>
+        <div class="callouts">
+          <div class="call"><strong>Entre 52 i 84 punts, amb una mitjana de 66,2.</strong><p>Mínim de 52 a Terrassa (J5) i màxim de 84 a Torroella (J11). Sis partits superen la mitjana de temporada; set queden per sota.</p></div>
+          <div class="call"><strong>73,5 punts de mitjana en les victòries i 59,9 en les derrotes.</strong><p>Són mitjanes descriptives dels 13 resultats, no un llindar que garanteixi guanyar: a la J2 van perdre amb 77 punts i a la J13 van guanyar amb 66.</p></div>
+          <div class="call"><strong>Els últims sis mantenen una anotació mitjana semblant a la global.</strong><p>66,7 punts per partit, amb oscil·lacions entre 56 i 84. La seqüència no mostra un augment sostingut de l’anotació.</p></div>
+        </div>
+      </article>
+<article id="section-17" class="panel">
         <h3>Mapa de tir · cistelles anotades</h3><p class="sub">Captura de la vista d’atac, amb tots els partits i jugadores seleccionats. Els controls formen part de la imatge; no són filtres interactius d’aquesta fitxa.</p>
         <figure class="shot-map">
           <a href="assets/boet-mataro-mapa-tir.png"><img src="assets/boet-mataro-mapa-tir.png" alt="Mapa del Boet amb cistelles anotades concentrades a prop de la cistella i repartides per l’arc de triple; la captura registra 242 cistelles de dos i 80 triples, sense tirs fallats visibles." loading="lazy" width="2048" height="1060"></a>
@@ -267,8 +270,8 @@
           <div class="call"><strong>Observació a validar amb vídeo.</strong><p>Revisar com generen les finalitzacions a la pintura i com arriben els tirs exteriors. El mapa no permet distingir penetracions, joc interior, transicions o tirs després de passada.</p></div>
         </div>
       </article>
-      <article class="panel full">
-        <h3>Pendent per completar el scouting</h3><p class="sub">Aquesta fitxa encara no inclou un pla de partit específic.</p>
+<article id="section-18" class="panel">
+        <h3>Pendent per completar el scouting</h3><p class="sub">El pla de partit és una proposta inicial pendent de validar amb vídeo i convocatòria.</p>
         <div class="checklist">
           <div class="check"><b>Convocatòria i rols.</b> Confirmar disponibilitat, posicions, rotació i el dorsal 13 duplicat a la font.</div>
           <div class="check"><b>Actes i estadístiques.</b> Intents de tir de camp (inclosos els fallats), parcials de cada partit (ja tenim les mitjanes per quart) i dades de rebot, assistències i pèrdues. Contrastar la cistella de dos que falta al mapa.</div>
@@ -276,8 +279,34 @@
           <div class="check"><b>Calendari de les fases.</b> Confirmar l’enfrontament, la data, la seu i la convocatòria.</div>
         </div>
       </article>
+<article id="section-19" class="panel resource-panel">
+<h3>Vídeo i observacions del rival</h3>
+<p class="sub">Afegeix el vídeo del partit i les conclusions. Es comparteixen amb tot l’staff.</p>
+<form class="form" id="resources">
+<div class="field video">
+<label for="video">Vídeo de YouTube</label>
+<input id="video" type="url" placeholder="https://www.youtube.com/watch?...">
+<div class="links">
+<a id="openVideo" target="_blank" rel="noopener noreferrer" hidden>▶ Obrir vídeo</a>
+
+</div>
+</div>
+<div class="field comments">
+<label for="notes">Comentaris sobre el rival</label>
+<textarea id="notes" placeholder="Fortaleses, patrons ofensius, defensa, jugadores clau, ajustos...">
+</textarea>
+</div>
+<div class="save">
+<button class="btn">Guardar observacions</button>
+<button class="btn alt" id="clear" type="button">Netejar</button>
+<span class="status" id="status" role="status" aria-live="polite">
+</span>
+</div>
+</form>
+</article>
     </section>
   </main>
   <footer>CB Sant Josep de Badalona · Scouting JBF · Temporada 2026-27</footer>
+<script src="assets/scouting-fases.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,33 @@
+/* Estructura comuna dels scoutings de fases, basada en CESET. */
+:root{--brand:#713f97;--dark:#5a2f7d;--accent:#fcdb20;--bg:#f5f3f8;--ink:#2a2233;--muted:#7a7085;--line:#e6e0ee}
+main{max-width:1400px}
+.grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+.grid>.panel{grid-column:span 12;min-width:0}
+.grid>.panel.half{grid-column:span 6}
+.panel{border-radius:16px;box-shadow:0 1px 3px #3c28521a,0 4px 16px #3c28520f}
+.panel h3{scroll-margin-top:16px}
+.panel .sub{margin:4px 0 14px}
+.kpi,th{background:#faf8fd}
+.positive{color:#198754}.negative{color:#c43838}
+.back{display:inline-block;margin-bottom:18px;color:var(--brand);font-weight:700}
+.section-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.section-nav a{color:var(--brand);border:1px solid var(--line);padding:6px 10px;border-radius:99px;background:white;text-decoration:none;font-size:.82rem}
+.table-wrap{overflow:auto}
+.form{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{color:var(--dark);font-size:.8rem;font-weight:800}
+.field input,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit}
+.field textarea{min-height:210px;resize:vertical}
+.comments{grid-column:2;grid-row:1 / span 2}
+.links{display:flex;flex-direction:column;gap:5px}.links a{color:var(--brand);overflow-wrap:anywhere}
+.save{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:9px 13px;background:var(--brand);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{border:1px solid var(--line);background:#fff;color:var(--brand)}
+.btn:disabled{opacity:.6;cursor:wait}
+.status{color:var(--muted);font-size:.8rem}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #b06b00;outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:980px){.grid>.panel.half{grid-column:span 12}.hero{grid-template-columns:1fr}}
+@media(max-width:640px){.form{grid-template-columns:1fr}.comments{grid-column:auto;grid-row:auto}.plan{grid-template-columns:1fr}main{padding:18px 14px}.panel{padding:14px}}
+@page{size:A4 landscape;margin:8mm}
+@media print{.section-nav,.resource-panel,.back,header,.print,footer{display:none!important}.grid{display:block}.panel{margin-bottom:8px;box-shadow:none;break-inside:auto}.panel h3{break-after:avoid}.table-wrap{overflow:visible}table{min-width:0!important}th,td{font-size:8pt;padding:4px;overflow-wrap:anywhere}tr{break-inside:avoid}}

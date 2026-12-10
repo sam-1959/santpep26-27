@@ -12,11 +12,13 @@
     .panel{min-width:0}
     .table-wrap{overflow-x:auto}.standings{min-width:650px}.standings .boet{background:#fff8d8;font-weight:800}
     .season-games{min-width:1050px}.season-games td{white-space:nowrap}
+    .player-stats{min-width:1000px}.player-stats td{white-space:nowrap}
     caption{text-align:left;margin-bottom:12px;color:var(--muted);font-size:.84rem}
     a:focus-visible,button:focus-visible{outline:3px solid #b06b00;outline-offset:4px}
     @media(max-width:450px){main{padding:20px 14px}.panel{padding:15px}.rival{align-items:flex-start}.crest{width:60px;height:60px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media print{.back{display:none}.table-wrap{overflow:visible}.standings{min-width:0}.panel{break-inside:avoid}}
     @media print{.season-games{min-width:0;table-layout:fixed}.season-games th,.season-games td{padding:3px;font-size:7pt;white-space:normal;overflow-wrap:anywhere}.season-games th:first-child{width:20%}}
+    @media print{.player-stats{min-width:0;table-layout:fixed}.player-stats th,.player-stats td{padding:3px;font-size:7pt;white-space:normal;overflow-wrap:anywhere}.player-stats th:nth-child(2){width:23%}}
   </style>
 </head>
 <body>
@@ -26,11 +28,11 @@
   </header>
   <main>
     <a class="back" href="scouting-jbf-index.html">← Tornar a l’índex de scouting</a>
-    <div class="top"><div><h2>Radiografia del rival</h2><p>Classificació, balanç, estadístiques dels 13 partits i perfil de tir.</p></div><button class="print" type="button" onclick="window.print()">Imprimir</button></div>
+    <div class="top"><div><h2>Radiografia del rival</h2><p>Classificació, estadístiques dels 13 partits, perfil de tir i plantilla amb referències individuals.</p></div><button class="print" type="button" onclick="window.print()">Imprimir</button></div>
     <section class="grid" aria-label="Scouting del Boet">
       <article class="panel full">
         <div class="hero">
-          <div class="rival"><img class="crest" src="assets/boet-mataro-logo.jpeg" alt="Escut del Boet Mataró"><div><h2>CB Boet Mataró 2010</h2><p>5è classificat · 13 partits jugats · 19 punts.</p><p><span class="tag">Scouting inicial · pendent de completar</span></p></div></div>
+          <div class="rival"><img class="crest" src="assets/boet-mataro-logo.jpeg" alt="Escut del Boet Mataró"><div><h2>CB Boet Mataró 2010</h2><p>5è classificat · 13 partits jugats · 19 punts.</p><p><span class="tag">Scouting estadístic · vídeo i pla de partit pendents</span></p></div></div>
           <div class="kpis">
             <div class="kpi"><span>Classificació</span><strong>5è</strong></div>
             <div class="kpi"><span>Balanç</span><strong>6–7</strong></div>
@@ -53,7 +55,7 @@
         <h3>Lectura de la classificació</h3><div class="callouts">
           <div class="call"><strong>Balanç proper al 50%.</strong><p>Una victòria menys que derrotes i un diferencial acumulat pràcticament neutre. En els últims sis partits hi ha dos marges de fins a 3 punts i quatre de 12 a 22 punts.</p></div>
           <div class="call"><strong>Mateix balanç que el CENG.</strong><p>Tots dos sumen 6–7; el Boet figura 5è i el CENG 6è a la captura. El criteri de desempat no hi consta.</p></div>
-          <div class="call warn"><strong>Perfil tàctic pendent.</strong><p>La classificació no informa del ritme, el tipus de defensa ni les jugadores determinants. Calen actes, vídeo o observacions per preparar el pla de partit.</p></div>
+          <div class="call warn"><strong>Perfil tàctic pendent.</strong><p>Les estadístiques identifiquen referències individuals, però no confirmen el ritme, les posicions ni els sistemes de joc. Calen vídeo o observacions per preparar el pla de partit.</p></div>
         </div>
       </article>
       <article class="panel">
@@ -64,7 +66,7 @@
           <tr><th scope="row">Anotats per partit</th><td class="num">10,3</td></tr>
           <tr><th scope="row">Intentats per partit</th><td class="num">22,2</td></tr>
         </tbody></table>
-        <div class="call warn" style="margin-top:16px"><strong>Menys de la meitat dels tirs lliures convertits.</strong><p>El percentatge global és del 46,5%, amb 22,2 intents per partit. Cal consultar l’encert individual abans de valorar les jugadores que poden anar a la línia.</p></div>
+        <div class="call warn" style="margin-top:16px"><strong>Menys de la meitat dels tirs lliures convertits.</strong><p>El percentatge global és del 46,5%, amb 22,2 intents per partit. L’encert varia entre jugadores: vegeu el detall individual i el volum d’intents a la taula de plantilla.</p></div>
       </article>
       <article class="panel">
         <h3>D’on surten els 860 punts</h3><p class="sub">Pes de cada tipus de tir en l’anotació total; no són percentatges d’encert.</p>
@@ -149,10 +151,43 @@
         </div>
       </article>
       <article class="panel full">
+        <h3>Plantilla i estadístiques individuals</h3><p class="sub">Mitjanes per partit disputat per cada jugadora, ordenades per punts. Font: captura facilitada. PJ: partits jugats; MIN: minuts; PTS: punts; T2C/T3C: cistelles convertides; TLC/TLI: tirs lliures convertits/intentats; FC: faltes comeses; +/−: diferencial amb la jugadora a pista.</p>
+        <div class="table-wrap" role="region" aria-label="Estadístiques individuals del Boet" tabindex="0">
+          <table class="standings player-stats"><thead><tr><th scope="col">#</th><th scope="col">Jugadora</th><th scope="col">PJ</th><th scope="col">MIN</th><th scope="col">PTS</th><th scope="col">T2C</th><th scope="col">T3C</th><th scope="col">TLC</th><th scope="col">TLI</th><th scope="col">TL%</th><th scope="col">FC</th><th scope="col">+/−</th></tr></thead><tbody>
+            <tr><td>2</td><th scope="row">Jana Trevino Oller</th><td class="num">4</td><td class="num">17:49</td><td class="num">11,3</td><td class="num">3,5</td><td class="num">1,3</td><td class="num">0,5</td><td class="num">1,5</td><td class="num">33%</td><td class="num">2,3</td><td class="num negative">−1,8</td></tr>
+            <tr><td>14</td><th scope="row">Martina Caballero Mañosa</th><td class="num">13</td><td class="num">26:45</td><td class="num">8,5</td><td class="num">1,9</td><td class="num">1,1</td><td class="num">1,4</td><td class="num">2,9</td><td class="num">47%</td><td class="num">2,1</td><td class="num negative">−0,1</td></tr>
+            <tr><td>17</td><th scope="row">Abril Llorens Gonzalez</th><td class="num">13</td><td class="num">22:55</td><td class="num">8,3</td><td class="num">3,2</td><td class="num">0,2</td><td class="num">1,4</td><td class="num">3,5</td><td class="num">40%</td><td class="num">1,2</td><td class="num positive">+1,5</td></tr>
+            <tr><td>28</td><th scope="row">Fanta Danfakha Samoura</th><td class="num">13</td><td class="num">17:40</td><td class="num">7,4</td><td class="num">2,8</td><td class="num">0,3</td><td class="num">0,8</td><td class="num">1,5</td><td class="num">53%</td><td class="num">2,6</td><td class="num positive">+0,9</td></tr>
+            <tr><td>4</td><th scope="row">Laura Pizarro Guerrero</th><td class="num">13</td><td class="num">21:13</td><td class="num">7,0</td><td class="num">1,8</td><td class="num">0,6</td><td class="num">1,5</td><td class="num">2,5</td><td class="num">59%</td><td class="num">1,6</td><td class="num positive">+0,5</td></tr>
+            <tr><td>11</td><th scope="row">Leire Garrido Fernandez</th><td class="num">10</td><td class="num">14:26</td><td class="num">6,6</td><td class="num">1,0</td><td class="num">1,3</td><td class="num">0,7</td><td class="num">1,0</td><td class="num">70%</td><td class="num">1,1</td><td class="num negative">−0,3</td></tr>
+            <tr><td>27</td><th scope="row">Aina Olaria Costa</th><td class="num">9</td><td class="num">18:03</td><td class="num">6,0</td><td class="num">2,2</td><td class="num">0,2</td><td class="num">0,9</td><td class="num">2,2</td><td class="num">40%</td><td class="num">3,0</td><td class="num negative">−0,2</td></tr>
+            <tr><td>22</td><th scope="row">Astrid Guiot Rullan</th><td class="num">9</td><td class="num">18:07</td><td class="num">5,6</td><td class="num">1,9</td><td class="num">0,0</td><td class="num">1,8</td><td class="num">3,0</td><td class="num">59%</td><td class="num">1,7</td><td class="num positive">+2,3</td></tr>
+            <tr><td>77</td><th scope="row">Nina Lopez Kleinkoort</th><td class="num">13</td><td class="num">18:38</td><td class="num">4,8</td><td class="num">1,5</td><td class="num">0,2</td><td class="num">1,2</td><td class="num">3,6</td><td class="num">32%</td><td class="num">2,2</td><td class="num negative">−1,5</td></tr>
+            <tr><td>15</td><th scope="row">Nuria Provinciales Soler</th><td class="num">13</td><td class="num">13:31</td><td class="num">4,4</td><td class="num">1,2</td><td class="num">0,5</td><td class="num">0,3</td><td class="num">0,4</td><td class="num">80%</td><td class="num">1,3</td><td class="num negative">−0,1</td></tr>
+            <tr><td>30</td><th scope="row">Anna Martínez Domenech</th><td class="num">13</td><td class="num">15:43</td><td class="num">4,0</td><td class="num">0,8</td><td class="num">0,6</td><td class="num">0,6</td><td class="num">1,8</td><td class="num">33%</td><td class="num">1,8</td><td class="num negative">−0,3</td></tr>
+            <tr><td>7</td><th scope="row">Carla Parias Fernandez</th><td class="num">13</td><td class="num">15:05</td><td class="num">3,9</td><td class="num">0,4</td><td class="num">0,9</td><td class="num">0,4</td><td class="num">0,7</td><td class="num">56%</td><td class="num">1,5</td><td class="num negative">−0,8</td></tr>
+            <tr><td>55</td><th scope="row">Martina Peinado Zubko</th><td class="num">2</td><td class="num">10:45</td><td class="num">3,5</td><td class="num">1,0</td><td class="num">0,5</td><td class="num">0,0</td><td class="num">0,0</td><td class="num">0%</td><td class="num">3,0</td><td class="num negative">−3,0</td></tr>
+            <tr><td>13</td><th scope="row">Jana Marques Fernandez</th><td class="num">1</td><td class="num">09:01</td><td class="num">2,0</td><td class="num">1,0</td><td class="num">0,0</td><td class="num">0,0</td><td class="num">0,0</td><td class="num">0%</td><td class="num">1,0</td><td class="num negative">−2,0</td></tr>
+            <tr><td>13</td><th scope="row">Gal·la Miracle Conejero</th><td class="num">6</td><td class="num">09:48</td><td class="num">1,5</td><td class="num">0,2</td><td class="num">0,2</td><td class="num">0,7</td><td class="num">1,0</td><td class="num">67%</td><td class="num">0,8</td><td class="num positive">+0,2</td></tr>
+          </tbody><tfoot><tr><th scope="row" colspan="2">Total equip · mitjanes</th><td class="num">13</td><td class="num">200:00</td><td class="num">66,2</td><td class="num">18,7</td><td class="num">6,2</td><td class="num">10,3</td><td class="num">22,2</td><td class="num">47%</td><td class="num">20,0</td><td class="num">+0,1</td></tr></tfoot></table>
+        </div>
+        <p class="sub">Les mitjanes individuals tenen denominadors diferents i estan arrodonides: no s’han de sumar per reconstruir la mitjana d’equip. El TL% es transcriu de la font; un 0% amb 0,0 intents no aporta informació d’encert. El +/− depèn també de les companyes i rivals a pista.</p>
+        <p class="sub">La captura assigna el dorsal 13 tant a Jana Marques Fernandez com a Gal·la Miracle Conejero. Es mantenen les dues entrades i cal confirmar els dorsals de la convocatòria.</p>
+      </article>
+      <article class="panel full">
+        <h3>Referències individuals per preparar el partit</h3><div class="callouts">
+          <div class="call"><strong>#14 Martina Caballero i #17 Abril Llorens: continuïtat en 13 partits.</strong><p>Caballero és la jugadora amb més minuts (26:45), amb 8,5 punts i 1,1 triples per partit. Llorens aporta 8,3 punts, 3,2 cistelles de dos i 3,5 intents de tir lliure en 22:55.</p></div>
+          <div class="call warn"><strong>#2 Jana Trevino: 11,3 punts, però només 4 partits.</strong><p>És la mitjana anotadora més alta de la captura, amb 1,3 triples en 17:49. Confirmar si està convocada; la mostra és més petita que la de les jugadores amb 13 partits.</p></div>
+          <div class="call"><strong>Referències de triple: #11 Garrido, #2 Trevino, #14 Caballero i #7 Parias.</strong><p>Garrido i Trevino figuren amb 1,3 triples convertits per partit; Caballero amb 1,1 i Parias amb 0,9. Són dades de cistelles convertides, no d’encert: falta el nombre d’intents.</p></div>
+          <div class="call"><strong>#28 Fanta Danfakha i #4 Laura Pizarro: aportació regular.</strong><p>Totes dues han disputat els 13 partits. Danfakha suma 7,4 punts i 2,8 cistelles de dos en 17:40; Pizarro, 7,0 punts i 1,5 tirs lliures convertits en 21:13.</p></div>
+          <div class="call"><strong>Tirs lliures: diferenciar volum i encert individual.</strong><p>#77 Nina Lopez té 3,6 intents per partit i un 32%; #17 Llorens, 3,5 i un 40%; #22 Astrid Guiot, 3,0 i un 59%. #15 Nuria Provinciales figura amb un 80%, però només 0,4 intents per partit: no extrapolar aquest percentatge sense considerar el volum.</p></div>
+        </div>
+      </article>
+      <article class="panel full">
         <h3>Pendent per completar el scouting</h3><p class="sub">Aquesta fitxa encara no inclou un pla de partit específic.</p>
         <div class="checklist">
-          <div class="check"><b>Plantilla i dorsals.</b> Identificar jugadores clau, rols i rotació habitual.</div>
-          <div class="check"><b>Actes i estadístiques.</b> Minuts i anotació individual, intents de tir de camp, tirs lliures individuals i parcials per quart.</div>
+          <div class="check"><b>Convocatòria i rols.</b> Confirmar disponibilitat, posicions, rotació i el dorsal 13 duplicat a la font.</div>
+          <div class="check"><b>Actes i estadístiques.</b> Intents de tir de camp, parcials per quart i dades individuals de rebot, assistències i pèrdues.</div>
           <div class="check"><b>Vídeo i observacions.</b> Atac, defensa, transició, rebot i situacions especials.</div>
           <div class="check"><b>Calendari de les fases.</b> Confirmar l’enfrontament, la data, la seu i la convocatòria.</div>
         </div>

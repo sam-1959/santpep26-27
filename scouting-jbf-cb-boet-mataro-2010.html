@@ -13,6 +13,7 @@
     .table-wrap{overflow-x:auto}.standings{min-width:650px}.standings .boet{background:#fff8d8;font-weight:800}
     .season-games{min-width:1050px}.season-games td{white-space:nowrap}
     .player-stats{min-width:1000px}.player-stats td{white-space:nowrap}
+    .shot-map{margin:16px 0}.shot-map img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.shot-map figcaption{margin-top:8px;color:var(--muted);font-size:.84rem}
     caption{text-align:left;margin-bottom:12px;color:var(--muted);font-size:.84rem}
     a:focus-visible,button:focus-visible{outline:3px solid #b06b00;outline-offset:4px}
     @media(max-width:450px){main{padding:20px 14px}.panel{padding:15px}.rival{align-items:flex-start}.crest{width:60px;height:60px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -184,10 +185,23 @@
         </div>
       </article>
       <article class="panel full">
+        <h3>Mapa de tir · cistelles anotades</h3><p class="sub">Captura de la vista d’atac, amb tots els partits i jugadores seleccionats. Els controls formen part de la imatge; no són filtres interactius d’aquesta fitxa.</p>
+        <figure class="shot-map">
+          <a href="assets/boet-mataro-mapa-tir.png"><img src="assets/boet-mataro-mapa-tir.png" alt="Mapa del Boet amb cistelles anotades concentrades a prop de la cistella i repartides per l’arc de triple; la captura registra 242 cistelles de dos i 80 triples, sense tirs fallats visibles." loading="lazy" width="2048" height="1060"></a>
+          <figcaption>Obre la imatge per veure-la ampliada. Font: captura facilitada del mapa de tir.</figcaption>
+        </figure>
+        <div class="callouts">
+          <div class="call"><strong>Concentració visual a prop de cistella i triples en diferents zones de l’arc.</strong><p>Les anotacions representades es concentren a la pintura, amb cistelles exteriors a les cantonades, ales i zona frontal. Sense els tirs fallats ni un recompte per zona, no podem identificar les zones de millor encert ni calcular-ne l’eficiència.</p></div>
+          <div class="call warn"><strong>El 100% mostrat no acredita l’encert real.</strong><p>La captura mostra 322/322 tirs de camp, 242/242 de dos i 80/80 de tres, amb només marcadors d’anotació visibles. No aporta intents fallats. Per tant, ni el 100% ni l’eFG del 112% que hi apareix s’utilitzen com a mesures d’eficiència real del Boet.</p></div>
+          <div class="call warn"><strong>Una cistella de dos menys que a les estadístiques de temporada.</strong><p>El mapa compta 242 cistelles de dos i 80 triples (322 cistelles); la taula dels 13 partits en suma 243 i 80 (323). Es mantenen els totals de temporada verificats de 860 punts. La diferència queda pendent de contrastar amb les actes o les dades del mapa.</p></div>
+          <div class="call"><strong>Observació a validar amb vídeo.</strong><p>Revisar com generen les finalitzacions a la pintura i com arriben els tirs exteriors. El mapa no permet distingir penetracions, joc interior, transicions o tirs després de passada.</p></div>
+        </div>
+      </article>
+      <article class="panel full">
         <h3>Pendent per completar el scouting</h3><p class="sub">Aquesta fitxa encara no inclou un pla de partit específic.</p>
         <div class="checklist">
           <div class="check"><b>Convocatòria i rols.</b> Confirmar disponibilitat, posicions, rotació i el dorsal 13 duplicat a la font.</div>
-          <div class="check"><b>Actes i estadístiques.</b> Intents de tir de camp, parcials per quart i dades individuals de rebot, assistències i pèrdues.</div>
+          <div class="check"><b>Actes i estadístiques.</b> Intents de tir de camp (inclosos els fallats), parcials per quart i dades de rebot, assistències i pèrdues. Contrastar la cistella de dos que falta al mapa.</div>
           <div class="check"><b>Vídeo i observacions.</b> Atac, defensa, transició, rebot i situacions especials.</div>
           <div class="check"><b>Calendari de les fases.</b> Confirmar l’enfrontament, la data, la seu i la convocatòria.</div>
         </div>

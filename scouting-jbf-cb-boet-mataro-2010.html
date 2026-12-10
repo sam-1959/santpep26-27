@@ -11,10 +11,12 @@
     .back{display:inline-block;margin-bottom:18px;color:var(--brand);font-weight:700}
     .panel{min-width:0}
     .table-wrap{overflow-x:auto}.standings{min-width:650px}.standings .boet{background:#fff8d8;font-weight:800}
+    .season-games{min-width:1050px}.season-games td{white-space:nowrap}
     caption{text-align:left;margin-bottom:12px;color:var(--muted);font-size:.84rem}
     a:focus-visible,button:focus-visible{outline:3px solid #b06b00;outline-offset:4px}
     @media(max-width:450px){main{padding:20px 14px}.panel{padding:15px}.rival{align-items:flex-start}.crest{width:60px;height:60px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media print{.back{display:none}.table-wrap{overflow:visible}.standings{min-width:0}.panel{break-inside:avoid}}
+    @media print{.season-games{min-width:0;table-layout:fixed}.season-games th,.season-games td{padding:3px;font-size:7pt;white-space:normal;overflow-wrap:anywhere}.season-games th:first-child{width:20%}}
   </style>
 </head>
 <body>
@@ -24,7 +26,7 @@
   </header>
   <main>
     <a class="back" href="scouting-jbf-index.html">← Tornar a l’índex de scouting</a>
-    <div class="top"><div><h2>Radiografia del rival</h2><p>Classificació, balanç de temporada, últims sis resultats i perfil de tir.</p></div><button class="print" type="button" onclick="window.print()">Imprimir</button></div>
+    <div class="top"><div><h2>Radiografia del rival</h2><p>Classificació, balanç, estadístiques dels 13 partits i perfil de tir.</p></div><button class="print" type="button" onclick="window.print()">Imprimir</button></div>
     <section class="grid" aria-label="Scouting del Boet">
       <article class="panel full">
         <div class="hero">
@@ -67,11 +69,11 @@
       <article class="panel">
         <h3>D’on surten els 860 punts</h3><p class="sub">Pes de cada tipus de tir en l’anotació total; no són percentatges d’encert.</p>
         <table><thead><tr><th scope="col">Origen dels punts</th><th scope="col" class="num">Percentatge de la font</th></tr></thead><tbody>
-          <tr><th scope="row">Cistelles de dos punts</th><td class="num">57%</td></tr>
-          <tr><th scope="row">Cistelles de tres punts</th><td class="num">28%</td></tr>
+          <tr><th scope="row">Cistelles de dos punts · 243 (18,7/partit)</th><td class="num">57%</td></tr>
+          <tr><th scope="row">Cistelles de tres punts · 80 (6,2/partit)</th><td class="num">28%</td></tr>
           <tr><th scope="row">Tirs lliures</th><td class="num">16%</td></tr>
         </tbody></table>
-        <p class="sub">Els percentatges publicats estan arrodonits i sumen 101%. No es poden deduir els totals exactes de cistelles de dos i de tres a partir d’aquests valors.</p>
+        <p class="sub">Els percentatges publicats estan arrodonits i sumen 101%. La taula dels 13 partits confirma 243 cistelles de dos (486 punts), 80 triples (240 punts) i 134 tirs lliures: 860 punts en total.</p>
         <div class="call"><strong>El triple aporta aproximadament el 28% dels punts.</strong><p>És una part rellevant de l’anotació. La captura no inclou els intents de dos ni de tres: encara no podem calcular-ne l’encert ni valorar l’eficiència del tir de camp.</p></div>
       </article>
       <article class="panel full">
@@ -79,7 +81,7 @@
         <table><thead><tr><th scope="col">Àmbit</th><th scope="col" class="num">Balanç / resultat</th><th scope="col" class="num">Diferencial</th></tr></thead><tbody>
           <tr><th scope="row">Casa</th><td class="num">3–3</td><td class="num">+3,3 per partit</td></tr>
           <tr><th scope="row">Fora</th><td class="num">3–4</td><td class="num">−2,7 per partit</td></tr>
-          <tr><th scope="row">Millor marge · BTU (sigla de la font)</th><td class="num">69–44</td><td class="num positive">+25</td></tr>
+          <tr><th scope="row">Millor marge · BC Torroella U17</th><td class="num">69–44</td><td class="num positive">+25</td></tr>
           <tr><th scope="row">Pitjor marge · C.B. Prat - Montibello</th><td class="num">63–83</td><td class="num negative">−20</td></tr>
         </tbody></table>
       </article>
@@ -98,6 +100,33 @@
         <div class="callouts" style="margin-top:16px">
           <div class="call"><strong>3 victòries i 3 derrotes en els últims sis.</strong><p>Alternança de resultats: V–D–V–D–V–D del més recent al més antic. Mitjanes calculades sobre aquests sis partits: 66,7 punts anotats i 65,8 rebuts; diferencial total de +5.</p></div>
           <div class="call"><strong>Dos finals ajustats en aquesta mostra.</strong><p>Victòria per 3 punts contra Cornellà i derrota per 2 contra Terrassa. Els altres quatre marges van de 12 a 22 punts.</p></div>
+        </div>
+      </article>
+      <article class="panel full">
+        <h3>Estadístiques dels 13 partits</h3><p class="sub">Estadístiques pròpies · Ordre cronològic de joc · Font: captura facilitada. PF i PC són els punts del Boet i del rival; T2C i T3C, cistelles convertides; TLC i TLI, tirs lliures convertits i intentats; FC, faltes comeses.</p>
+        <div class="table-wrap" role="region" aria-label="Estadístiques dels 13 partits del Boet" tabindex="0">
+          <table class="standings season-games"><thead><tr><th scope="col">Rival</th><th scope="col">J</th><th scope="col">Data</th><th scope="col">Condició</th><th scope="col">PF</th><th scope="col">PC</th><th scope="col">T2C</th><th scope="col">T3C</th><th scope="col">TLC</th><th scope="col">TLI</th><th scope="col">TL%</th><th scope="col">FC</th><th scope="col">+/−</th></tr></thead><tbody>
+            <tr><th scope="row">CB. Cornellà B</th><td>J1</td><td>06/09/2026</td><td>Fora</td><td class="num">56</td><td class="num">67</td><td class="num">20</td><td class="num">4</td><td class="num">4</td><td class="num">16</td><td class="num">25%</td><td class="num">24</td><td class="num negative">−11</td></tr>
+            <tr><th scope="row">C.B. Prat - Montibello</th><td>J2</td><td>12/09/2026</td><td>Casa</td><td class="num">77</td><td class="num">80</td><td class="num">19</td><td class="num">10</td><td class="num">9</td><td class="num">18</td><td class="num">50%</td><td class="num">20</td><td class="num negative">−3</td></tr>
+            <tr><th scope="row">C.B Grup Barna B</th><td>J3</td><td>20/09/2026</td><td>Fora</td><td class="num">53</td><td class="num">63</td><td class="num">15</td><td class="num">3</td><td class="num">14</td><td class="num">37</td><td class="num">38%</td><td class="num">16</td><td class="num negative">−10</td></tr>
+            <tr><th scope="row">BC Torroella U17</th><td>J4</td><td>26/09/2026</td><td>Casa</td><td class="num">69</td><td class="num">44</td><td class="num">22</td><td class="num">7</td><td class="num">4</td><td class="num">10</td><td class="num">40%</td><td class="num">15</td><td class="num positive">+25</td></tr>
+            <tr><th scope="row">Marine Capital Jet Terrassa U17</th><td>J5</td><td>04/10/2026</td><td>Fora</td><td class="num">52</td><td class="num">69</td><td class="num">13</td><td class="num">5</td><td class="num">11</td><td class="num">24</td><td class="num">46%</td><td class="num">17</td><td class="num negative">−17</td></tr>
+            <tr><th scope="row">Bàsquet Ateneu Montserrat</th><td>J6</td><td>11/10/2026</td><td>Casa</td><td class="num">81</td><td class="num">72</td><td class="num">23</td><td class="num">6</td><td class="num">17</td><td class="num">35</td><td class="num">49%</td><td class="num">25</td><td class="num positive">+9</td></tr>
+            <tr><th scope="row">CENG Tallers Cardenyes</th><td>J7</td><td>17/10/2026</td><td>Fora</td><td class="num">72</td><td class="num">69</td><td class="num">19</td><td class="num">7</td><td class="num">13</td><td class="num">26</td><td class="num">50%</td><td class="num">21</td><td class="num positive">+3</td></tr>
+            <tr><th scope="row">C.B. Prat - Montibello</th><td>J9</td><td>31/10/2026</td><td>Fora</td><td class="num">63</td><td class="num">83</td><td class="num">19</td><td class="num">4</td><td class="num">13</td><td class="num">20</td><td class="num">65%</td><td class="num">20</td><td class="num negative">−20</td></tr>
+            <tr><th scope="row">CB. Cornellà B</th><td>J8</td><td>01/11/2026</td><td>Casa</td><td class="num">69</td><td class="num">66</td><td class="num">21</td><td class="num">5</td><td class="num">12</td><td class="num">27</td><td class="num">44%</td><td class="num">29</td><td class="num positive">+3</td></tr>
+            <tr><th scope="row">C.B Grup Barna B</th><td>J10</td><td>07/11/2026</td><td>Casa</td><td class="num">56</td><td class="num">68</td><td class="num">18</td><td class="num">6</td><td class="num">2</td><td class="num">7</td><td class="num">29%</td><td class="num">10</td><td class="num negative">−12</td></tr>
+            <tr><th scope="row">BC Torroella U17</th><td>J11</td><td>14/11/2026</td><td>Fora</td><td class="num">84</td><td class="num">62</td><td class="num">17</td><td class="num">10</td><td class="num">20</td><td class="num">34</td><td class="num">59%</td><td class="num">21</td><td class="num positive">+22</td></tr>
+            <tr><th scope="row">Marine Capital Jet Terrassa U17</th><td>J12</td><td>22/11/2026</td><td>Casa</td><td class="num">62</td><td class="num">64</td><td class="num">23</td><td class="num">4</td><td class="num">4</td><td class="num">11</td><td class="num">36%</td><td class="num">18</td><td class="num negative">−2</td></tr>
+            <tr><th scope="row">BAM U17</th><td>J13</td><td>28/11/2026</td><td>Fora</td><td class="num">66</td><td class="num">52</td><td class="num">14</td><td class="num">9</td><td class="num">11</td><td class="num">23</td><td class="num">48%</td><td class="num">24</td><td class="num positive">+14</td></tr>
+          </tbody><tfoot><tr><th scope="row" colspan="4">Totals · 6 victòries i 7 derrotes</th><td class="num">860</td><td class="num">859</td><td class="num">243</td><td class="num">80</td><td class="num">134</td><td class="num">288</td><td class="num">47%</td><td class="num">260</td><td class="num">+1</td></tr>
+          <tr><th scope="row" colspan="4">Mitjana per partit</th><td class="num">66,2</td><td class="num">66,1</td><td class="num">18,7</td><td class="num">6,2</td><td class="num">10,3</td><td class="num">22,2</td><td class="num">46,5%</td><td class="num">20,0</td><td class="num">+0,1</td></tr></tfoot></table>
+        </div>
+        <p class="sub">TL% per partit arrodonit a la unitat, com a la font. El 46,5% de temporada es calcula amb 134/288; no és la mitjana simple dels percentatges dels partits.</p>
+        <div class="callouts">
+          <div class="call"><strong>6,2 triples convertits per partit, amb dos pics de 10.</strong><p>10 triples contra Prat a la J2 i contra Torroella a la J11. Sense els intents no es pot calcular l’encert exterior.</p></div>
+          <div class="call"><strong>Victòria 72–69 a la pista del CENG.</strong><p>A la J7, el Boet va anotar 19 cistelles de dos, 7 triples i 13 de 26 tirs lliures.</p></div>
+          <div class="call"><strong>20 faltes comeses per partit.</strong><p>Màxim de 29 contra Cornellà a la J8 i mínim de 10 contra Barna a la J10. Falta el detall individual per identificar problemes de faltes en la rotació.</p></div>
         </div>
       </article>
       <article class="panel full">
@@ -123,7 +152,7 @@
         <h3>Pendent per completar el scouting</h3><p class="sub">Aquesta fitxa encara no inclou un pla de partit específic.</p>
         <div class="checklist">
           <div class="check"><b>Plantilla i dorsals.</b> Identificar jugadores clau, rols i rotació habitual.</div>
-          <div class="check"><b>Actes i estadístiques.</b> Els set resultats anteriors, minuts, anotació individual, tirs de camp anotats i intentats, tirs lliures individuals i parcials per quart.</div>
+          <div class="check"><b>Actes i estadístiques.</b> Minuts i anotació individual, intents de tir de camp, tirs lliures individuals i parcials per quart.</div>
           <div class="check"><b>Vídeo i observacions.</b> Atac, defensa, transició, rebot i situacions especials.</div>
           <div class="check"><b>Calendari de les fases.</b> Confirmar l’enfrontament, la data, la seu i la convocatòria.</div>
         </div>

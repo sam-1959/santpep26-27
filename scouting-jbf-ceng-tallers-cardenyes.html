@@ -7,7 +7,7 @@
 <style>
  .panel{min-width:0}.rival{max-width:100%}.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
  .table-wrap{overflow:auto}.positive{color:var(--ok)}.negative{color:var(--err)}
- details.extended{margin-top:20px}details.extended>summary{cursor:pointer;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--dark);font-weight:800}details.extended>.grid{margin-top:16px}
+ details.extended{margin-top:20px}details.extended>summary{cursor:pointer;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--dark);font-weight:800}details.extended>.grid{margin-top:16px}details.extended:not([open])>.grid{display:none}
  .player-stats,.season-games{min-width:1000px}.points-chart{display:block;width:100%;min-width:680px;height:auto}.shot-map{margin:16px 0}.shot-map img{width:100%;height:auto}.shot-map figcaption{font-size:.8rem;color:var(--muted)}.standings{min-width:620px}
  @media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
  @media(max-width:640px){.hero{display:block}.rival{min-width:0;margin-bottom:14px}.name{font-size:1.35rem}.notes{grid-template-columns:1fr}.crest{flex-shrink:0}}

@@ -175,10 +175,10 @@
         <span><h3>CB Blanes A</h3><p>Diumenge 29 de novembre · 12:30 · La Colina · Partit a casa.</p><span class="result pending" data-result>Partit pendent</span></span>
         <span class="go">Obrir →</span>
       </a>
-      <a class="scouting-link" href="scouting-jbf-ceset-u17-verd-12-desembre.html" data-scouting-opponent="CESET" data-scouting-date="2026-12-12">
+      <a class="scouting-link" href="scouting-jbf-ceset-u17-verd-12-desembre.html" data-scouting-opponent="CESET" data-scouting-date="2026-12-13" data-streak-date="2026-12-12">
         <span class="matchday">Jornada<strong>14</strong></span>
         <img class="opponent-logo" src="assets/ceset-logo.png" alt="Logo CESET U17 Verd" />
-        <span><h3>CESET U17 Verd</h3><p>Dissabte 12 de desembre · 16:00 · Girona · Partit a fora.</p><span class="result pending" data-result>Scouting preparat · Partit pendent</span></span>
+        <span><h3>CESET U17 Verd</h3><p>Diumenge 13 de desembre · Girona · Partit a fora.</p><span class="result win" data-result>CESET 66 – 77 JBF · Victòria</span></span>
         <span class="go">Obrir →</span>
       </a>
       </div>
@@ -208,6 +208,15 @@
 
     function normalizedText(value){
       return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+    }
+
+    function orientJbfGame(game){
+      const team = game.teams && game.teams.team || {};
+      const opponent = game.teams && game.teams.opp || {};
+      if(normalizedText(opponent.name).trim() === "JBF" && normalizedText(team.name).trim() !== "JBF"){
+        return { ...game, teams:{ ...game.teams, team:opponent, opp:team } };
+      }
+      return game;
     }
 
     function setResult(card, game){
@@ -286,7 +295,7 @@
       try {
         const response = await fetch(FIREBASE_DB_URL + "/" + JBF_GAMES_PATH + ".json", { cache:"no-store" });
         if(!response.ok) throw new Error("Firebase read failed");
-        const games = Object.values(await response.json() || {}).filter(game => game && game.teamKey === JBF_TEAM_KEY);
+        const games = Object.values(await response.json() || {}).filter(game => game && game.teamKey === JBF_TEAM_KEY).map(orientJbfGame);
         const completedGames = completedJbfGames(games);
         cards.forEach(card => {
           const opponent = normalizedText(card.dataset.scoutingOpponent);

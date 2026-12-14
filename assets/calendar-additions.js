@@ -1,6 +1,8 @@
-// Partits confirmats pendents d’incorporació als calendaris d’origen.
+// Partits confirmats pendents d’importació al calendari web.
 (function (root) {
   const games = [
+    {date:'2026-12-19', dow:6, time:'13:45', team:'Cadet A', fam:'CADET', sex:'M', rival:'UE.MONTGAT - VERMELL', home:false, loc:'POLIESP. MUNICIPAL SILVIA DOMINGUEZ', phase:'Fases de permanència'},
+    {date:'2026-12-20', dow:0, time:'18:00', team:'Júnior B', fam:'JÚNIOR', sex:'F', rival:'CB BOET MATARÓ 2010', home:false, loc:'POLIESPORTIU EUSEBI MILLAN', phase:'Fases d’ascens'},
     {date:'2026-12-19', dow:6, time:'17:45', team:'Júnior B', fam:'JÚNIOR', sex:'F', rival:'CB BOET MATARÓ 2010', home:true, loc:'Poliesportiu La Colina', phase:'Fases d’ascens'},
     {date:'2026-12-20', dow:0, time:'17:45', team:'Cadet A', fam:'CADET', sex:'M', rival:'UE.MONTGAT - VERMELL', home:true, loc:'Poliesportiu La Colina', phase:'Fases de permanència'}
   ];

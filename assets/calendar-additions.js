@@ -1,0 +1,31 @@
+// Partits confirmats pendents d’incorporació als calendaris d’origen.
+(function (root) {
+  const games = [
+    {date:'2026-12-19', dow:6, time:'17:45', team:'Júnior B', fam:'JÚNIOR', sex:'F', rival:'CB BOET MATARÓ 2010', home:true, loc:'Poliesportiu La Colina', phase:'Fases d’ascens'},
+    {date:'2026-12-20', dow:0, time:'17:45', team:'Cadet A', fam:'CADET', sex:'M', rival:'UE.MONTGAT - VERMELL', home:true, loc:'Poliesportiu La Colina', phase:'Fases d’ascens'}
+  ];
+  function normalize(value) {
+    return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+  function applyCalendarAdditions(data) {
+    games.forEach(function (game) {
+      const exists = data.weeks.some(function (week) {
+        return (week.games || []).some(function (item) {
+          return item.date === game.date && item.team === game.team && item.sex === game.sex && normalize(item.rival) === normalize(game.rival);
+        });
+      });
+      if (exists) return;
+      let week = data.weeks.find(function (item) { return item.monday === '2026-12-14'; });
+      if (!week) {
+        week = {monday:'2026-12-14', games:[]};
+        data.weeks.push(week);
+        data.weeks.sort(function (a,b) { return a.monday.localeCompare(b.monday); });
+      }
+      week.games.push(Object.assign({}, game));
+      week.games.sort(function (a,b) { return (a.date+'T'+a.time).localeCompare(b.date+'T'+b.time); });
+    });
+    return data;
+  }
+  root.applyCalendarAdditions = applyCalendarAdditions;
+  if (typeof module !== 'undefined' && module.exports) module.exports = applyCalendarAdditions;
+})(typeof window !== 'undefined' ? window : globalThis);

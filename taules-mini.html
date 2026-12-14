@@ -155,6 +155,7 @@
     </section>
   </main>
 
+<script src="assets/calendar-additions.js?v=20261219"></script>
   <script>
     const PEOPLE = ["", "Aledis Macías", "Alex Rojas", "Clàudia Gàmiz", "Eudald Ventura", "Ferran Villarreal", "Hugo Morales", "Hugo Parvez", "Isaac Miguel", "Ivana Benito", "Jan Rodríguez", "Jana Llibre", "Joan Torrent", "Joan Zanui", "Lluc Muñoz", "Marc Sánchez", "Marc Sànchez (2012)", "Martí Ordóñez", "Martina Rubio", "Pol Simón", "Martina Rueda", "Roger Fusté", "Sílvia Muñoz", "Thaïs Sampera", "Yago Morales"];
     const TEAM_COACHES = {
@@ -223,7 +224,7 @@
         const response = await fetch(firebasePathUrl(CALENDAR_FIREBASE_PATH), { cache:"no-store" });
         if(response.ok){
           const data = await response.json();
-          if(data && Array.isArray(data.weeks) && data.weeks.length) return data;
+          if(data && Array.isArray(data.weeks) && data.weeks.length) return applyCalendarAdditions(data);
         }
       }catch(err){
         console.warn("No s'han pogut carregar els calendaris de Firebase; s'utilitza partits.html.", err);
@@ -234,7 +235,7 @@
       const doc = new DOMParser().parseFromString(html, "text/html");
       const raw = doc.getElementById("partitsData");
       if (!raw) throw new Error("No s'han trobat les dades de partits");
-      return JSON.parse(raw.textContent);
+      return applyCalendarAdditions(JSON.parse(raw.textContent));
     }
 
     function manualChangeProperty(label){

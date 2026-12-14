@@ -2,7 +2,7 @@
 (function (root) {
   const games = [
     {date:'2026-12-19', dow:6, time:'17:45', team:'Júnior B', fam:'JÚNIOR', sex:'F', rival:'CB BOET MATARÓ 2010', home:true, loc:'Poliesportiu La Colina', phase:'Fases d’ascens'},
-    {date:'2026-12-20', dow:0, time:'17:45', team:'Cadet A', fam:'CADET', sex:'M', rival:'UE.MONTGAT - VERMELL', home:true, loc:'Poliesportiu La Colina', phase:'Fases d’ascens'}
+    {date:'2026-12-20', dow:0, time:'17:45', team:'Cadet A', fam:'CADET', sex:'M', rival:'UE.MONTGAT - VERMELL', home:true, loc:'Poliesportiu La Colina', phase:'Fases de permanència'}
   ];
   function normalize(value) {
     return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');

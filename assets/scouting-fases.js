@@ -2,7 +2,7 @@
   const form = document.querySelector('#resources');
   if (!form) return;
   const path = document.body.dataset.scoutingResource;
-  if (!['ceng-tallers-cardenyes', 'cb-boet-mataro-2010'].includes(path)) return;
+  if (!['ceng-tallers-cardenyes', 'cb-boet-mataro-2010', 'cb-boet-mataro-2010-20-desembre'].includes(path)) return;
   const endpoint = 'https://coord-fa09e-default-rtdb.europe-west1.firebasedatabase.app/scoutingResources/season-26-27/jbf/' + path + '.json';
   const video = document.querySelector('#video'), notes = document.querySelector('#notes');
   const status = document.querySelector('#status'), openVideo = document.querySelector('#openVideo');

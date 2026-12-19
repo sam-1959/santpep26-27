@@ -10,7 +10,15 @@
  .player-stats{min-width:1000px}.points-chart{display:block;width:100%;min-width:680px;height:auto}.shot-map{margin:16px 0}.shot-map img{width:100%;height:auto}.shot-map figcaption{font-size:.8rem;color:var(--muted)}.standings{min-width:620px}
  @media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
  @media(max-width:640px){.hero{display:block}.rival{min-width:0;margin-bottom:14px}.name{font-size:1.35rem}.notes{grid-template-columns:1fr}.crest{flex-shrink:0}}
- @media print{.points-chart{min-width:0}}
+ @media print{
+  @page{size:A4;margin:12mm}
+  .grid>.panel{display:block!important;max-height:none;overflow:visible}
+  .grid>.resource-panel{display:none!important}
+  .table-wrap{overflow:visible!important;max-height:none}
+  table{width:100%;min-width:0!important}
+  .call,.box{break-inside:avoid}
+ }
+
 </style></head><body data-scouting-resource="cb-boet-mataro-2010">
 <header><a href="scouting-jbf-index.html"><img class="logo" src="assets/santpep-logo.png" alt="Escut CB Sant Josep"></a><div class="h"><h1><span>CB Sant Josep de Badalona</span>Scouting JBF</h1><p>Anàlisi del rival · Temporada 26-27</p></div><div class="icon">🔎</div></header>
 <main><a class="back" href="scouting-jbf-index.html">← Tornar a l’índex de scouting</a>

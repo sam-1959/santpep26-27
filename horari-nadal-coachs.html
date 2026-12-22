@@ -43,7 +43,7 @@
     function isReservedSlot(dayId,session){return ['28/12','30/12'].includes(dayId)&&(session.teams||[]).includes('SAM');}
     function displayTeam(dayId,session){if(isReservedSlot(dayId,session))return '';const team=(session.teams||[])[0]||session.id;return DISPLAY_TEAM_OVERRIDES[dayId]?.[team]||team;}
     function distributeDecember21(row){if(row.date!=='21/12'||!(row.team==='JBF'||row.team==='SBM'&&/PAÏSOS CATALANS/i.test(row.venue)))return [row];return [{...row,team:'',reserved:true,available:true,pending:false,highlight:false}];}
-    function distributeDecember23(row){if(row.date!=='23/12'||row.team!=='SAF')return [row];return [{...row,court:'Pista P1'},{...row,team:'',court:'Pista P2',reserved:true,available:true,pending:false,highlight:false},{...row,team:'SAM',court:'Pista P3',pending:false,highlight:false}];}
+    function distributeDecember23(row){if(row.date!=='23/12')return [row];if(row.team==='PAM')return [{...row,team:'',court:'Pista P2',reserved:true,available:true,pending:false,highlight:false}];if(row.team!=='SAF')return [row];return [{...row,court:'Pista P1'},{...row,team:'',court:'Pista P2',reserved:true,available:true,pending:false,highlight:false},{...row,team:'SAM',court:'Pista P3',pending:false,highlight:false}];}
     function distributeDecember28(row){if(row.date!=='28/12')return [row];if(row.reserved)return [];return [row.team==='SAF'?{...row,court:'Pista completa'}:row];}
     function distributeDecember30(row){if(row.date!=='30/12'||!row.reserved)return [row];return [{...row,available:true}];}
     function adjustJamTrainingTime(row){return row.team==='JAM'&&row.date==='28/12'?{...row,customTime:'20:00–21:30'}:row;}

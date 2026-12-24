@@ -11,12 +11,18 @@
   }
   function applyCalendarAdditions(data, importedGames) {
     games.concat(importedGames || []).forEach(function (game) {
-      const exists = data.weeks.some(function (week) {
-        return (week.games || []).some(function (item) {
-          return item.date === game.date && item.team === game.team && item.sex === game.sex && normalize(item.rival) === normalize(game.rival);
-        });
+      const matches = data.weeks.flatMap(function (week) { return week.games || []; }).filter(function (item) {
+        return item.date === game.date && item.team === game.team && item.sex === game.sex &&
+          normalize(item.rival) === normalize(game.rival) && !!item.home === !!game.home;
       });
-      if (exists) return;
+      if (matches.length) {
+        if (matches.length === 1 && game.calendarId && game.icalUid &&
+            !matches[0].calendarId && !matches[0].icalUid) {
+          matches[0].calendarId = game.calendarId;
+          matches[0].icalUid = game.icalUid;
+        }
+        return;
+      }
       const date = new Date(game.date + 'T12:00:00Z');
       date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
       const monday = date.toISOString().slice(0, 10);

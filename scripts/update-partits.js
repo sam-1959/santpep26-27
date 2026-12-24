@@ -157,7 +157,7 @@ function mondayISO(dateStr) {
   return dt.toISOString().slice(0, 10);
 }
 
-function parseCalendar(ics) {
+function parseCalendar(ics, calendarId = "") {
   const raw = ics.replace(/\r?\n[ \t]/g, ""); // unfold RFC5545
   const events = [...raw.matchAll(/BEGIN:VEVENT([\s\S]*?)END:VEVENT/g)].map((m) => m[1]);
   const wdmap = { Sat: 6, Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5 };
@@ -167,6 +167,7 @@ function parseCalendar(ics) {
       sum: field(b, "SUMMARY"),
       loc: field(b, "LOCATION"),
       start: parseDTStart(field(b, "DTSTART")),
+      icalUid: cleanText(field(b, "UID")),
     }))
     .filter((e) => e.start && !e.start.allday && e.start.d.getTime() >= FROM)
     .map((e) => {
@@ -197,6 +198,7 @@ function parseCalendar(ics) {
         date: M.date, dow: wdmap[M.wd], time: M.time,
         team: info.team, fam: info.fam, sex: info.sex,
         rival, home, loc,
+        ...(calendarId && e.icalUid ? { calendarId, icalUid: e.icalUid } : {}),
         ...(friendly ? { friendly: true } : {}),
         ...(cost != null ? { cost } : {}),
       };
@@ -226,7 +228,7 @@ function buildData(calendars) {
   // Els calendaris de Google prevalen sobre les còpies pendents d'importar.
   const seen = new Set();
   const games = [...calendars, ...additions]
-    .flatMap((c) => parseCalendar(c.ics))
+    .flatMap((c) => parseCalendar(c.ics, c.calendarId || ""))
     .filter((game) => {
       const key = [game.date, normalizeHistoryText(game.team), game.sex,
         normalizeHistoryText(game.rival), game.home, !!game.friendly].join("|");
@@ -255,7 +257,14 @@ function buildData(calendars) {
     .sort()
     .map((w) => ({ monday: w, games: byWeek[w] }));
 
-  return { weeks, calendarAdditions: additions.flatMap((calendar) => parseCalendar(calendar.ics)) };
+  const calendarAdditions = additions.flatMap((calendar) => parseCalendar(calendar.ics)).map((game) => {
+    const matches = games.filter((candidate) => candidate.date === game.date &&
+      candidate.team === game.team && candidate.sex === game.sex &&
+      normalizeHistoryText(candidate.rival) === normalizeHistoryText(game.rival) &&
+      candidate.home === game.home && !!candidate.friendly === !!game.friendly);
+    return matches.length === 1 ? matches[0] : game;
+  });
+  return { weeks, calendarAdditions };
 }
 
 function allGames(data) {
@@ -534,7 +543,9 @@ async function main() {
   const oldData = JSON.parse(current[2]);
 
   const calendars = await Promise.all(
-    CALENDARS.map(async (c) => ({ sex: c.sex, ics: await fetchText(c.url) }))
+    CALENDARS.map(async (c) => ({ sex: c.sex,
+      calendarId: decodeURIComponent(new URL(c.url).pathname.split("/")[3]),
+      ics: await fetchText(c.url) }))
   );
   const data = buildData(calendars);
   const latestChanges = buildChangeList(oldData, data);

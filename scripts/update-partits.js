@@ -204,6 +204,13 @@ function parseCalendar(ics) {
     .filter(Boolean);
 }
 
+function supplementalCalendars() {
+  const directory = path.join(__dirname, "..", "data", "calendar-imports");
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory).filter((file) => file.endsWith(".ics")).sort()
+    .map((file) => ({ ics: fs.readFileSync(path.join(directory, file), "utf8") }));
+}
+
 function buildData(calendars) {
   // calendars: [{ ics }] — s'uneixen tots els partits dels dos gèneres
   // Índex d'ordre manual per franja (ROW_ORDER): retorna la posició de l'equip
@@ -215,8 +222,17 @@ function buildData(calendars) {
     return i < 0 ? Infinity : i;
   };
 
-  const games = calendars
+  // Els calendaris de Google prevalen sobre les còpies pendents d'importar.
+  const seen = new Set();
+  const games = [...calendars, ...supplementalCalendars()]
     .flatMap((c) => parseCalendar(c.ics))
+    .filter((game) => {
+      const key = [game.date, normalizeHistoryText(game.team), game.sex,
+        normalizeHistoryText(game.rival), game.home, !!game.friendly].join("|");
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
     .sort((a, b) => {
       if (a.date !== b.date) return a.date < b.date ? -1 : 1;
       if (a.time !== b.time) return a.time < b.time ? -1 : 1;

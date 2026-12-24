@@ -619,7 +619,7 @@
           '<div class="conflict-actions"><button type="button" class="conflict-week-link" data-conflict-date="' + first.date + '">Veure setmana →</button>' +
           '<button type="button" class="conflict-resolve" data-conflict-key="' + encodeURIComponent(c.key) + '" data-conflict-date="' + first.date + '">✓ Resolt</button></div></li>';
       }).join('');
-      return '<section class="changes conflicts"><h3>Conflictes</h3>' +
+      return '<section class="changes conflicts"><h3>Conflictes (' + conflicts.length + ')</h3>' +
         '<p class="changes-meta">Partits amb el mateix dia, hora i lloc.</p>' +
         '<ul class="changes-list">' + items + '</ul></section>';
     }

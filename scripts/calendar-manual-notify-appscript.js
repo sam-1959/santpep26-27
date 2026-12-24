@@ -740,8 +740,38 @@ function htmlRestriccionsTaules(issues) {
   return '<div style="font-family:Helvetica,Arial,sans-serif;color:#333;max-width:620px;margin:0 auto;border:1px solid #E5E5E5;border-radius:8px;overflow:hidden;"><div style="background:#4B1D6D;padding:24px;text-align:center;border-bottom:4px solid #FFC72C;"><h1 style="color:#FFC72C;margin:0;font-size:22px;">CB SANT JOSEP BADALONA</h1><p style="color:#fff;margin:5px 0 0;font-size:13px;">Alerta de planificació de taules</p></div><div style="padding:24px;"><h2 style="color:#4B1D6D;margin:0 0 10px;font-size:18px;">Restriccions detectades</h2><p style="line-height:1.45;">S’ha verificat la planificació de taules després d’un canvi manual de calendari.</p><table style="width:100%;border-collapse:collapse;"><thead><tr style="background:#4B1D6D;color:#FFC72C;"><th style="padding:9px;text-align:left;">#</th><th style="padding:9px;text-align:left;">Incidència</th></tr></thead><tbody>' + rows + '</tbody></table><p style="text-align:center;margin:24px 0 0;"><a href="https://sam-1959.github.io/santpep26-27/taules-planificacio.html" style="background:#4B1D6D;color:#FFC72C;padding:11px 18px;text-decoration:none;font-weight:bold;border-radius:5px;">Revisar les restriccions</a></p></div></div>';
 }
 
+// Inclou les importacions publicades que encara no han arribat a Firebase.
+// Només modifica la còpia en memòria usada per comprovar les restriccions.
+function completarCalendariPerRestriccions(calendarData) {
+  calendarData = calendarData || { weeks: [] };
+  var response = UrlFetchApp.fetch("https://sam-1959.github.io/santpep26-27/partits.html?tables=" + Date.now(), {
+    muteHttpExceptions: true
+  });
+  if (response.getResponseCode() !== 200) throw new Error("No s'han pogut carregar els partits importats per verificar les taules.");
+  var block = response.getContentText().match(/<script id="partitsData"[^>]*>([\s\S]*?)<\/script>/);
+  if (!block) throw new Error("No s'han trobat les dades dels partits importats.");
+  var additions = JSON.parse(block[1]).calendarAdditions || [];
+  additions.forEach(function(game) {
+    var existing = taulaTotsElsPartits(calendarData).filter(function(candidate) {
+      var sameUid = game.calendarId && game.icalUid && candidate.calendarId === game.calendarId && candidate.icalUid === game.icalUid;
+      return sameUid || (candidate.date === game.date && taulaClauPartit(candidate) === taulaClauPartit(game));
+    });
+    if (existing.length) return;
+    var monday = taulaDilluns(game.date);
+    var week = calendarData.weeks.filter(function(item) { return item.monday === monday; })[0];
+    if (!week) {
+      week = { monday: monday, games: [] };
+      calendarData.weeks.push(week);
+    }
+    week.games.push(Object.assign({}, game));
+  });
+  calendarData.weeks.sort(function(a, b) { return a.monday.localeCompare(b.monday); });
+  return calendarData;
+}
+
 function verificarRestriccionsTaulesDespresCanviManual(game, changes) {
-  var calendarData = aplicarEdicionsManualsDesades(llegirFirebase(CALENDAR_FIREBASE_PATH));
+  var calendarData = completarCalendariPerRestriccions(llegirFirebase(CALENDAR_FIREBASE_PATH));
+  calendarData = aplicarEdicionsManualsDesades(calendarData);
   calendarData = aplicarCanviManualAlCalendari(calendarData, game, changes);
   var issues = incidenciesRestriccionsTaules(
     calendarData,

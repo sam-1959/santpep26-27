@@ -9,17 +9,20 @@
   function normalize(value) {
     return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   }
-  function applyCalendarAdditions(data) {
-    games.forEach(function (game) {
+  function applyCalendarAdditions(data, importedGames) {
+    games.concat(importedGames || []).forEach(function (game) {
       const exists = data.weeks.some(function (week) {
         return (week.games || []).some(function (item) {
           return item.date === game.date && item.team === game.team && item.sex === game.sex && normalize(item.rival) === normalize(game.rival);
         });
       });
       if (exists) return;
-      let week = data.weeks.find(function (item) { return item.monday === '2026-12-14'; });
+      const date = new Date(game.date + 'T12:00:00Z');
+      date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+      const monday = date.toISOString().slice(0, 10);
+      let week = data.weeks.find(function (item) { return item.monday === monday; });
       if (!week) {
-        week = {monday:'2026-12-14', games:[]};
+        week = {monday:monday, games:[]};
         data.weeks.push(week);
         data.weeks.sort(function (a,b) { return a.monday.localeCompare(b.monday); });
       }

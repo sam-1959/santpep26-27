@@ -212,6 +212,7 @@ function supplementalCalendars() {
 }
 
 function buildData(calendars) {
+  const additions = supplementalCalendars();
   // calendars: [{ ics }] — s'uneixen tots els partits dels dos gèneres
   // Índex d'ordre manual per franja (ROW_ORDER): retorna la posició de l'equip
   // dins la llista forçada, o Infinity si no hi és (queda darrere).
@@ -224,7 +225,7 @@ function buildData(calendars) {
 
   // Els calendaris de Google prevalen sobre les còpies pendents d'importar.
   const seen = new Set();
-  const games = [...calendars, ...supplementalCalendars()]
+  const games = [...calendars, ...additions]
     .flatMap((c) => parseCalendar(c.ics))
     .filter((game) => {
       const key = [game.date, normalizeHistoryText(game.team), game.sex,
@@ -254,7 +255,7 @@ function buildData(calendars) {
     .sort()
     .map((w) => ({ monday: w, games: byWeek[w] }));
 
-  return { weeks };
+  return { weeks, calendarAdditions: additions.flatMap((calendar) => parseCalendar(calendar.ics)) };
 }
 
 function allGames(data) {

@@ -529,6 +529,14 @@
       });
     }
 
+    // Unifica el nom amb Google després de carregar els ajustos manuals.
+    function normalizeConfirmedVenues(){
+      const ids=new Set(['CSVConvertbcab37034248999b9ca2701bd9ed3b37','CSVConvertbfff76f2ab6cbaed9249a84d9fd19fe2']);
+      DATA.weeks.forEach(function(week){ week.games.forEach(function(game){
+        if(ids.has(game.icalUid) && game.loc==='Poliesportiu La Colina') game.loc='PAVELLO LA COLINA';
+      }); });
+    }
+
     function changeMark(g){
       return changedGames.has(changedGameKey(g))
         ? ' <span class="change-mark" title="Partit amb canvis recents">↻</span>'
@@ -1332,6 +1340,7 @@
       applyCalendarAdditions(DATA, IMPORTED_CALENDAR_GAMES);
       applySavedManualChanges();
       await loadGameEdits();
+      normalizeConfirmedVenues();
       rebuildChangedGames();
       rebuildConflicts();
       rebuildMonths();

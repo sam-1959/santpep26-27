@@ -56,6 +56,21 @@
     .match-info dl { display:grid; grid-template-columns:auto 1fr; gap:10px 20px; margin:0; }
     .match-info dt { color:var(--muted); } .match-info dd { margin:0; font-weight:700; }
     .analysis { margin-top:24px; } .analysis h3 { color:var(--brand-dark); }
+    .stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .stat { padding:18px; border:1px solid var(--line); border-radius:var(--radius); background:var(--card); }
+    .stat h4 { margin:0 0 8px; color:var(--muted); font-size:.85rem; }
+    .stat strong { display:block; color:var(--brand-dark); font-size:1.8rem; }
+    .stat p { margin:6px 0 0; font-size:.9rem; }
+    .stat.away { border:2px solid var(--brand); }
+    .balance-bar { display:flex; height:10px; overflow:hidden; margin-top:12px; border-radius:6px; }
+    .balance-bar .wins { width:56.25%; background:#398547; } .balance-bar .losses { flex:1; background:#d32636; }
+    .stats-table { width:100%; border-collapse:collapse; background:var(--card); }
+    .stats-table th,.stats-table td { padding:12px; border-bottom:1px solid var(--line); text-align:left; }
+    .stats-table th { color:var(--brand-dark); }
+    .reading { padding:18px; border-left:4px solid var(--brand); border-radius:8px; background:#fff; }
+    .reading p { margin:0 0 10px; } .reading p:last-child { margin-bottom:0; }
+    .source { color:var(--muted); font-size:.8rem; }
+    @media(max-width:560px) { .stat-grid { grid-template-columns:1fr; } .match-info dl { grid-template-columns:1fr; gap:4px; } .match-info dd { margin-bottom:8px; } }
   </style>
 </head>
 <body>
@@ -65,7 +80,29 @@
     <section class="intro" aria-labelledby="match-title"><img class="opponent-logo" src="assets/ceng-logo.png" alt="Escut del CENG Artesa de Segre" />
       <h2 id="match-title">JBF – CENG Tallers Cardenyes</h2><p>Jornada 1 de la segona fase.</p><span class="season">Temporada 2026-27 · Fase 2</span></section>
     <section class="match-info" aria-labelledby="details-title"><h3 id="details-title">Dades del partit</h3><dl><dt>Data</dt><dd>Diumenge 17 de gener de 2027</dd><dt>Hora</dt><dd>12:30</dd><dt>Local</dt><dd>MANTISE CB SANT JOSEP BADALONA – JBF</dd><dt>Visitant</dt><dd>CENG TALLERS CARDENYES</dd><dt>Competició</dt><dd>C.C. Júnior Femení Preferent 1r. Any</dd></dl><span class="result pending">Resultat pendent</span></section>
-    <section class="analysis" aria-labelledby="analysis-title"><h3 id="analysis-title">Anàlisi del rival</h3><p class="empty">Pendent d’incorporar les dades del rival, els vídeos i les observacions per preparar el partit.</p></section>
+    <section class="analysis" aria-labelledby="analysis-title">
+      <h3 id="analysis-title">CENG · Balanç de la primera fase</h3>
+      <div class="stat-grid">
+        <article class="stat"><h4>Total · 16 partits</h4><strong>9–7</strong><p>9 victòries · 7 derrotes · 56% de victòries</p><div class="balance-bar" aria-hidden="true"><span class="wins"></span><span class="losses"></span></div></article>
+        <article class="stat"><h4>A casa · 8 partits</h4><strong>4–4</strong><p>Diferència mitjana: <b>+7,1 punts</b> per partit</p></article>
+        <article class="stat away"><h4>A fora · 8 partits</h4><strong>5–3</strong><p>Diferència mitjana: <b>+4,1 punts</b> per partit</p><p>El CENG serà visitant contra el JBF.</p></article>
+      </div>
+      <p class="source">Dades de la primera fase facilitades per Coordinació. El 56% és el percentatge arrodonit que mostra la font.</p>
+    </section>
+    <section class="analysis" aria-labelledby="extremes-title">
+      <h3 id="extremes-title">Resultats destacats de la primera fase</h3>
+      <table class="stats-table"><thead><tr><th scope="col">Partit</th><th scope="col">Rival</th><th scope="col">Marcador CENG–rival</th><th scope="col">Diferència</th></tr></thead><tbody>
+        <tr><th scope="row">Millor partit</th><td>BTU</td><td>94–44</td><td>+50</td></tr>
+        <tr><th scope="row">Pitjor partit</th><td>CPM</td><td>49–71</td><td>−22</td></tr>
+      </tbody></table>
+    </section>
+    <section class="analysis" aria-labelledby="reading-title">
+      <h3 id="reading-title">Lectura per al nostre partit</h3>
+      <div class="reading"><p><strong>Rival amb balanç positiu fora de casa:</strong> va guanyar 5 dels 8 desplaçaments de la primera fase (62,5%), amb una diferència mitjana de +4,1 punts.</p>
+      <p>Va aconseguir més victòries fora que a casa (5 davant de 4), tot i tenir una diferència mitjana superior com a local (+7,1). El factor pista, per si sol, no permet donar-nos avantatge.</p>
+      <p>Els resultats extrems van del +50 al −22. Cal revisar els partits i els rivals per entendre aquestes diferències abans de concretar el pla tàctic.</p></div>
+      <p class="source">Vídeos, jugadores de referència i patrons de joc: pendents de dades. Aquest resum de la primera fase no és una ratxa de la fase 2.</p>
+    </section>
   </main>
   <footer>CB Sant Josep de Badalona · Temporada 26-27</footer>
 </body>

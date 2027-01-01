@@ -83,6 +83,13 @@
     .context-table { min-width:580px; font-variant-numeric:tabular-nums; }
     .context-table td { text-align:right; }
     .away-context { background:#f4ecfa; font-weight:700; }
+    .quarter-table,.margin-table { font-variant-numeric:tabular-nums; margin-bottom:16px; }
+    .quarter-table th,.quarter-table td,.margin-table th,.margin-table td { padding:10px 8px; }
+    .quarter-table th:first-child { width:15%; } .quarter-table td:last-child { white-space:nowrap; }
+    .margin-table td { width:45%; }
+    .metric-bar { position:relative; display:block; min-width:44px; background:#f5f3f8; border-radius:5px; overflow:hidden; padding:5px 8px; }
+    .metric-fill { position:absolute; inset:0 auto 0 0; } .metric-fill.for { background:#cae8cc; } .metric-fill.against { background:#f6cccc; }
+    .metric-bar b { position:relative; color:var(--ink); }
   </style>
 </head>
 <body>
@@ -158,6 +165,17 @@
 <tr><th scope="row">Partits trencats (>15)</th><td>6</td><td>4–2</td><td>63,7</td><td>49,5</td><td>+14,2</td></tr></tbody></table></div>
       <p class="source">Es mantenen les mitjanes i els diferencials de la font. L’arrodoniment pot fer que PF − PC no coincideixi exactament amb el +/− publicat. Els contextos se solapen i no s’han de sumar.</p>
       <div class="reading"><p><strong>Referència com a visitant:</strong> 59,9 punts anotats i 55,8 encaixats, amb balanç 5–3. Fora anota 7,9 punts menys i encaixa 4,8 menys que a casa; són diferències descriptives, no una mesura del ritme de joc.</p><p><strong>Victòries i derrotes:</strong> passa de 68,8 PF i 50,4 PC quan guanya a 57,4 PF i 68,1 PC quan perd. Aquestes mitjanes descriuen els resultats de la primera fase; no són llindars que garanteixin una victòria.</p><p><strong>Partits ajustats:</strong> balanç 1–2 en només 3 partits decidits per un màxim de 5 punts. Mostra petita per treure conclusions sobre la gestió dels finals.</p></div>
+    </section>
+    <section class="analysis" aria-labelledby="quarters-title">
+      <h3 id="quarters-title">Punts per quart · Primera fase</h3>
+      <p class="source">Mitjanes per partit. PF: punts a favor; PC: punts en contra. Diferencial calculat a partir de les mitjanes arrodonides.</p>
+      <table class="stats-table quarter-table"><thead><tr><th scope="col">Quart</th><th scope="col">PF</th><th scope="col">PC</th><th scope="col">PF − PC</th></tr></thead><tbody><tr><th scope="row">P1</th><td><span class="metric-bar"><span class="metric-fill for" style="width:71%"></span><b>14,2</b></span></td><td><span class="metric-bar"><span class="metric-fill against" style="width:63.5%"></span><b>12,7</b></span></td><td>+1,5</td></tr><tr><th scope="row">P2</th><td><span class="metric-bar"><span class="metric-fill for" style="width:89%"></span><b>17,8</b></span></td><td><span class="metric-bar"><span class="metric-fill against" style="width:71.50000000000001%"></span><b>14,3</b></span></td><td>+3,5</td></tr><tr><th scope="row">P3</th><td><span class="metric-bar"><span class="metric-fill for" style="width:81.5%"></span><b>16,3</b></span></td><td><span class="metric-bar"><span class="metric-fill against" style="width:78%"></span><b>15,6</b></span></td><td>+0,7</td></tr><tr><th scope="row">P4</th><td><span class="metric-bar"><span class="metric-fill for" style="width:78%"></span><b>15,6</b></span></td><td><span class="metric-bar"><span class="metric-fill against" style="width:78%"></span><b>15,6</b></span></td><td>0,0</td></tr></tbody></table>
+      <div class="reading"><p><strong>Segon quart:</strong> 17,8 PF i 14,3 PC (+3,5), el millor diferencial mitjà i el tram amb més anotació. Cal mantenir la continuïtat defensiva durant aquest període.</p><p>El primer quart presenta +1,5 i el tercer +0,7. El quart període queda igualat, amb 15,6 PF i 15,6 PC. Són mitjanes del conjunt de partits, no una seqüència que es repeteixi necessàriament cada dia.</p></div>
+    </section>
+    <section class="analysis" aria-labelledby="margins-title">
+      <h3 id="margins-title">Marges de partit · 16 resultats</h3>
+      <table class="stats-table margin-table"><thead><tr><th scope="col">Resultat i marge en punts</th><th scope="col">Partits</th></tr></thead><tbody><tr><th scope="row">Derrota >15</th><td><span class="metric-bar"><span class="metric-fill against" style="width:50%"></span><b>2</b></span></td></tr><tr><th scope="row">Derrota 6–15</th><td><span class="metric-bar"><span class="metric-fill against" style="width:75%"></span><b>3</b></span></td></tr><tr><th scope="row">Derrota 1–5</th><td><span class="metric-bar"><span class="metric-fill against" style="width:50%"></span><b>2</b></span></td></tr><tr><th scope="row">Victòria 1–5</th><td><span class="metric-bar"><span class="metric-fill for" style="width:25%"></span><b>1</b></span></td></tr><tr><th scope="row">Victòria 6–15</th><td><span class="metric-bar"><span class="metric-fill for" style="width:100%"></span><b>4</b></span></td></tr><tr><th scope="row">Victòria >15</th><td><span class="metric-bar"><span class="metric-fill for" style="width:100%"></span><b>4</b></span></td></tr></tbody></table>
+      <div class="reading"><p><strong>9 victòries i 7 derrotes:</strong> 8 de les 9 victòries són per 6 punts o més; 4 superen els 15 punts. De les 7 derrotes, 2 són per més de 15 punts.</p><p>En marges d’1 a 5 punts hi ha 1 victòria i 2 derrotes, coherent amb el balanç dels 3 partits ajustats de la taula situacional.</p></div>
     </section>
     <section class="analysis" aria-labelledby="reading-title">
       <h3 id="reading-title">Lectura per al nostre partit</h3>

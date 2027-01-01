@@ -117,13 +117,27 @@
     @media(max-width:640px) { .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); flex-basis:100%; } .rival { min-width:0; } }
     @media print { .print-button,.resource-panel,footer,.back { display:none; } .panel { box-shadow:none; break-inside:avoid; } main { width:100%; } }
     .rival h2 { margin:0; color:var(--brand-dark); font-size:1.5rem; }
+    .match-header { position:relative; padding:12px 14px; }
+    .match-header>.print-button { position:absolute; top:12px; right:14px; padding:6px 12px; font-size:.8rem; }
+    .match-header .hero { gap:12px; padding-right:100px; }
+    .match-header .rival { gap:10px; } .match-header .crest { width:64px; height:64px; flex-shrink:0; }
+    .match-header .rival h2 { font-size:1.25rem; }
+    .match-header .source { margin:4px 0; font-size:.76rem; }
+    .match-header .season { margin-top:3px; padding:3px 8px; font-size:.7rem; }
+    .match-header .kpis { gap:6px; } .match-header .kpi { padding:8px; }
+    .match-header .kpi strong { font-size:1.2rem; } .match-header .kpi span { font-size:.65rem; }
+    .match-header .supporting { margin-top:8px; padding-top:8px; }
+    .match-header .supporting summary { margin-bottom:0; font-size:.8rem; }
+    .match-header .result { margin-top:6px; padding:3px 7px; }
+    @media(max-width:640px) { .match-header { padding-top:46px; } .match-header .hero { padding-right:0; } }
+    @media print { .match-header .hero { padding-right:0; } }
   </style>
 </head>
 <body>
   <header><a class="logo-link" href="scouting-jbf-index.html"><img class="club-logo" src="assets/santpep-logo.png" alt="Escut CB Sant Josep de Badalona" /></a><div class="htext"><h1><span class="club">CB Sant Josep de Badalona</span> Scouting JBF · Fase 2</h1><p>CENG Tallers Cardenyes</p></div><div class="page-logo" aria-hidden="true">🔎</div></header>
   <main>
     <section class="scouting-grid" aria-label="Seccions de scouting">
-<article class="panel" aria-labelledby="details-title"><div class="hero"><div class="rival"><img class="crest" src="assets/ceng-logo.png" alt="Escut CENG Artesa de Segre"><div><h2 id="details-title">JBF – CENG Tallers Cardenyes</h2><p class="source">Diumenge 17/01/2027 · 12:30 · Casa</p><span class="season">Temporada 2026-27 · Fase 2 · Jornada 1</span> <button type="button" class="print-button" onclick="window.print()">Imprimir</button><p class="source">C.C. Júnior Femení Preferent 1r. Any · Fase 2</p><p class="source">Referència estadística: 16 partits. Classificació de la J14: 7–7.</p></div></div><div class="kpis"><div class="kpi"><span>Balanç · 16 PJ</span><strong>9–7</strong></div><div class="kpi"><span>PF / partit</span><strong>63,8</strong></div><div class="kpi"><span>PC / partit</span><strong>58,2</strong></div><div class="kpi"><span>Visitant</span><strong>5–3</strong></div><div class="kpi"><span>TL</span><strong>45%</strong></div></div></div><details class="supporting"><summary>Dades del nostre partit</summary><dl><dt>Data</dt><dd>Diumenge 17 de gener de 2027</dd><dt>Hora</dt><dd>12:30</dd><dt>Local</dt><dd>MANTISE CB SANT JOSEP BADALONA – JBF</dd><dt>Visitant</dt><dd>CENG TALLERS CARDENYES</dd><dt>Competició</dt><dd>C.C. Júnior Femení Preferent 1r. Any</dd></dl></details><span class="result pending">Resultat pendent</span></article>
+<article class="panel match-header" aria-labelledby="details-title"><button type="button" class="print-button" onclick="window.print()">Imprimir</button><div class="hero"><div class="rival"><img class="crest" src="assets/ceng-logo.png" alt="Escut CENG Artesa de Segre"><div><h2 id="details-title">JBF – CENG Tallers Cardenyes</h2><p class="source">Diumenge 17/01/2027 · 12:30 · Casa</p><span class="season">Temporada 2026-27 · Fase 2 · Jornada 1</span><p class="source">C.C. Júnior Femení Preferent 1r. Any · Fase 2</p><p class="source">Referència estadística: 16 partits. Classificació de la J14: 7–7.</p></div></div><div class="kpis"><div class="kpi"><span>Balanç · 16 PJ</span><strong>9–7</strong></div><div class="kpi"><span>PF / partit</span><strong>63,8</strong></div><div class="kpi"><span>PC / partit</span><strong>58,2</strong></div><div class="kpi"><span>Visitant</span><strong>5–3</strong></div><div class="kpi"><span>TL</span><strong>45%</strong></div></div></div><details class="supporting"><summary>Dades del nostre partit</summary><dl><dt>Data</dt><dd>Diumenge 17 de gener de 2027</dd><dt>Hora</dt><dd>12:30</dd><dt>Local</dt><dd>MANTISE CB SANT JOSEP BADALONA – JBF</dd><dt>Visitant</dt><dd>CENG TALLERS CARDENYES</dd><dt>Competició</dt><dd>C.C. Júnior Femení Preferent 1r. Any</dd></dl></details><span class="result pending">Resultat pendent</span></article>
 <article class="panel half" aria-labelledby="standings-title">
       <h3 id="standings-title">Classificació de referència</h3>
       <p><strong>CENG: 5è classificat, 7 victòries i 7 derrotes, amb 21 punts.</strong></p>

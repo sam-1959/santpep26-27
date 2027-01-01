@@ -77,6 +77,9 @@
     .players-table td { text-align:right; }
     .players-table caption { text-align:left; padding:12px; font-weight:700; color:var(--brand-dark); }
     .players-table tfoot { background:#f4ecfa; font-weight:800; }
+    .shotmap { margin:16px 0; }
+    .shotmap img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; }
+    .shotmap figcaption { margin-top:8px; color:var(--muted); font-size:.8rem; }
   </style>
 </head>
 <body>
@@ -110,7 +113,13 @@
         <article class="stat"><h4>Origen dels punts</h4><p><b>2 punts: 62%</b></p><p><b>3 punts: 22%</b></p><p><b>Tirs lliures: 15%</b></p></article>
       </div>
       <p class="source">Percentatges de punts aportats per cada tipus de tir, no percentatges d’encert de 2 o de 3. Els valors arrodonits de la font sumen el 99%. Mitjanes calculades sobre 16 partits.</p>
-      <div class="reading"><p><strong>Predomini dels punts de dos:</strong> aporten el 62% de l’anotació. Cal identificar amb vídeo quines accions generen aquests punts; aquesta dada no permet distingir penetracions, joc interior o tirs de mitja distància.</p><p><strong>Els triples aporten el 22% dels punts.</strong> Encara no tenim els intents ni el percentatge d’encert exterior per valorar-ne l’eficiència.</p><p><strong>Tirs lliures:</strong> 45% d’encert amb 21,8 intents per partit. La disciplina defensiva serà important per limitar les visites a la línia.</p></div>
+      <div class="reading"><p><strong>Predomini dels punts de dos:</strong> aporten el 62% de l’anotació. Cal identificar amb vídeo quines accions generen aquests punts; aquesta dada no permet distingir penetracions, joc interior o tirs de mitja distància.</p><p><strong>Els triples aporten el 22% dels punts.</strong> En aquesta categoria no es registren els tirs de camp fallats: no es pot calcular el percentatge real d’encert exterior.</p><p><strong>Tirs lliures:</strong> 45% d’encert amb 21,8 intents per partit. La disciplina defensiva serà important per limitar les visites a la línia.</p></div>
+    </section>
+    <section class="analysis" aria-labelledby="shotmap-title">
+      <h3 id="shotmap-title">Carta de tir · Cistelles anotades</h3>
+      <div class="reading"><p><strong>TC%, T2% i T3%: no disponibles.</strong> Els 100% de la font són conseqüència de no registrar els tirs de camp fallats en aquesta categoria; no representen encert real. L’eFG del 109% tampoc és vàlid per analitzar l’eficiència.</p><p>La carta recull <strong>390 cistelles de camp anotades: 316 de dos i 74 triples</strong>. Aquests totals corresponen a les cistelles representades a la carta.</p><p>El <strong>45% de tirs lliures (158/348)</strong> sí que es pot interpretar: en tenim els encerts i els intents.</p></div>
+      <figure class="shotmap"><a href="assets/ceng-carta-tir-primera-fase.png" target="_blank" rel="noopener" aria-label="Ampliar la carta de tir del CENG"><img src="assets/ceng-carta-tir-primera-fase.png" alt="Carta de cistelles anotades del CENG: concentració de marques a la pintura i cistelles exteriors repartides per l’arc." loading="lazy" /></a><figcaption>Imatge facilitada per Coordinació · Primera fase. Prem la imatge per ampliar-la. Els filtres que s’hi veuen formen part de la captura.</figcaption></figure>
+      <p>Les cistelles anotades es concentren visualment a la pintura. És una referència de <strong>localització de l’anotació</strong>, no un mapa d’eficàcia ni del volum total de tirs intentats.</p>
     </section>
     <section class="analysis" aria-labelledby="players-title">
       <h3 id="players-title">Jugadores · Mitjanes de la primera fase</h3>

@@ -50,7 +50,7 @@
     .empty { padding:18px; border:1px dashed #cfc4da; border-radius:var(--radius); color:var(--muted); background:rgba(255,255,255,.55); font-size:.87rem; }
     footer { padding:20px; color:var(--muted); font-size:.75rem; text-align:center; }
     @media (max-width:560px) { main { width:calc(100% - 28px); padding-top:22px; } .scouting-link { align-items:flex-start; gap:12px; } .go { align-self:center; font-size:0; } .go::after { content:"→"; font-size:1.3rem; } }
-  
+
     .match-info { padding:22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--card); box-shadow:var(--shadow); }
     .match-info h3 { margin:0 0 14px; color:var(--brand-dark); }
     .match-info dl { display:grid; grid-template-columns:auto 1fr; gap:10px 20px; margin:0; }
@@ -93,6 +93,19 @@
     .standings-table { min-width:760px; font-size:.84rem; font-variant-numeric:tabular-nums; }
     .standings-table td { text-align:right; }
     .standings-table th,.standings-table td { padding:10px 8px; }
+    .scouting-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px; }
+    .panel { grid-column:span 12; min-width:0; padding:18px; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); }
+    .panel.half { grid-column:span 6; } .panel h3 { margin:0 0 12px; color:var(--brand-dark); font-size:1.05rem; }
+    .panel dl { display:grid; grid-template-columns:auto 1fr; gap:8px 18px; } .panel dd { margin:0; font-weight:700; }
+    .panel .reading { margin-top:14px; background:#faf8fd; }
+    .notes-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .notes-grid>div { padding:12px; border:1px dashed var(--line); border-radius:12px; } .notes-grid h4 { margin:0 0 8px; color:var(--brand-dark); } .notes-grid ul { padding-left:18px; }
+    .resource-form { display:grid; grid-template-columns:1fr 2fr; gap:16px; } .resource-form label { display:block; font-weight:700; margin-bottom:8px; }
+    .resource-form input,.resource-form textarea { width:100%; padding:10px; font:inherit; border:1px solid var(--line); border-radius:8px; }
+    .resource-actions { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .resource-actions button { padding:9px 14px; border:0; border-radius:8px; background:var(--brand); color:#fff; font:inherit; cursor:pointer; }
+    @media(max-width:1100px) { .panel.half { grid-column:span 12; } }
+    @media(max-width:600px) { .notes-grid,.resource-form { grid-template-columns:1fr; } .panel { padding:14px; } }
   </style>
 </head>
 <body>
@@ -101,9 +114,10 @@
     <a class="back" href="scouting-jbf-index.html">← Tornar als scoutings</a>
     <section class="intro" aria-labelledby="match-title"><img class="opponent-logo" src="assets/ceng-logo.png" alt="Escut del CENG Artesa de Segre" />
       <h2 id="match-title">JBF – CENG Tallers Cardenyes</h2><p>Jornada 1 de la segona fase.</p><span class="season">Temporada 2026-27 · Fase 2</span></section>
-    <section class="match-info" aria-labelledby="details-title"><h3 id="details-title">Dades del partit</h3><dl><dt>Data</dt><dd>Diumenge 17 de gener de 2027</dd><dt>Hora</dt><dd>12:30</dd><dt>Local</dt><dd>MANTISE CB SANT JOSEP BADALONA – JBF</dd><dt>Visitant</dt><dd>CENG TALLERS CARDENYES</dd><dt>Competició</dt><dd>C.C. Júnior Femení Preferent 1r. Any</dd></dl><span class="result pending">Resultat pendent</span></section>
-    <section class="analysis" aria-labelledby="standings-title">
-      <h3 id="standings-title">Classificació · Jornada 14 de la primera fase</h3>
+    <section class="scouting-grid" aria-label="Seccions de scouting">
+<article class="panel" aria-labelledby="details-title"><h3 id="details-title">CENG Tallers Cardenyes · Jornada 1</h3><dl><dt>Data</dt><dd>Diumenge 17 de gener de 2027</dd><dt>Hora</dt><dd>12:30</dd><dt>Local</dt><dd>MANTISE CB SANT JOSEP BADALONA – JBF</dd><dt>Visitant</dt><dd>CENG TALLERS CARDENYES</dd><dt>Competició</dt><dd>C.C. Júnior Femení Preferent 1r. Any</dd></dl><span class="result pending">Resultat pendent</span></article>
+<article class="panel" aria-labelledby="standings-title">
+      <h3 id="standings-title">Classificació de referència</h3>
       <p><strong>CENG: 5è classificat, 7 victòries i 7 derrotes, amb 21 punts.</strong></p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Classificació de la jornada 14"><table class="stats-table standings-table"><thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">J</th><th scope="col">G</th><th scope="col">P</th><th scope="col">NP</th><th scope="col">PF</th><th scope="col">PC</th><th scope="col">Punts</th></tr></thead><tbody><tr><td>1</td><th scope="row">C.B GRUP BARNA B</th><td>14</td><td>10</td><td>4</td><td>0</td><td>870</td><td>758</td><td>24</td></tr>
 <tr><td>2</td><th scope="row">CB. CORNELLÀ B</th><td>14</td><td>10</td><td>4</td><td>0</td><td>971</td><td>832</td><td>24</td></tr>
@@ -115,41 +129,25 @@
 <tr><td>8</td><th scope="row">BC TORROELLA U17</th><td>14</td><td>3</td><td>11</td><td>0</td><td>663</td><td>1026</td><td>17</td></tr></tbody></table></div>
       <p class="source">J: partits jugats; G/P: guanyats/perduts; NP: no presentats; PF/PC: punts a favor/en contra. Ordre i dades segons la classificació facilitada de la jornada 14.</p>
       <div class="reading"><p>En aquests 14 partits, el CENG suma <strong>893 PF i 843 PC (+50)</strong>: 63,8 PF i 60,2 PC per partit.</p><p>Aquesta classificació recull <strong>14 partits (7–7)</strong>; el resum estadístic següent inclou <strong>16 partits (9–7)</strong>. La informació facilitada no identifica aquí els dos partits addicionals. No és la classificació ni la ratxa de la fase 2.</p></div>
-    </section>
-    <section class="analysis" aria-labelledby="analysis-title">
-      <h3 id="analysis-title">CENG · Balanç de la primera fase</h3>
+    </article>
+<article class="panel half" aria-labelledby="extremes-title">
+      <h3 id="extremes-title">Últims partits CENG Tallers Cardenyes</h3>
+      <table class="stats-table"><thead><tr><th scope="col">Partit</th><th scope="col">Rival</th><th scope="col">Marcador CENG–rival</th><th scope="col">Diferència</th></tr></thead><tbody>
+        <tr><th scope="row">Millor partit</th><td>BTU</td><td>94–44</td><td>+50</td></tr>
+        <tr><th scope="row">Pitjor partit</th><td>CPM</td><td>49–71</td><td>−22</td></tr>
+      </tbody></table>
+    <p class="source">Encara no disposem de la llista cronològica dels últims partits. Els dos marcadors anteriors són els resultats extrems facilitats.</p></article>
+<article class="panel half" aria-labelledby="analysis-title">
+      <h3 id="analysis-title">Estadístiques per partit</h3>
       <div class="stat-grid">
         <article class="stat"><h4>Total · 16 partits</h4><strong>9–7</strong><p>9 victòries · 7 derrotes · 56% de victòries</p><div class="balance-bar" aria-hidden="true"><span class="wins"></span><span class="losses"></span></div></article>
         <article class="stat"><h4>A casa · 8 partits</h4><strong>4–4</strong><p>Diferència mitjana: <b>+7,1 punts</b> per partit</p></article>
         <article class="stat away"><h4>A fora · 8 partits</h4><strong>5–3</strong><p>Diferència mitjana: <b>+4,1 punts</b> per partit</p><p>El CENG serà visitant contra el JBF.</p></article>
       </div>
       <p class="source">Dades de la primera fase facilitades per Coordinació. El 56% és el percentatge arrodonit que mostra la font.</p>
-    </section>
-    <section class="analysis" aria-labelledby="extremes-title">
-      <h3 id="extremes-title">Resultats destacats de la primera fase</h3>
-      <table class="stats-table"><thead><tr><th scope="col">Partit</th><th scope="col">Rival</th><th scope="col">Marcador CENG–rival</th><th scope="col">Diferència</th></tr></thead><tbody>
-        <tr><th scope="row">Millor partit</th><td>BTU</td><td>94–44</td><td>+50</td></tr>
-        <tr><th scope="row">Pitjor partit</th><td>CPM</td><td>49–71</td><td>−22</td></tr>
-      </tbody></table>
-    </section>
-    <section class="analysis" aria-labelledby="shooting-title">
-      <h3 id="shooting-title">Tir · Primera fase (16 partits)</h3>
-      <div class="stat-grid">
-        <article class="stat"><h4>Tirs lliures</h4><strong>45%</strong><p><b>158 encerts / 348 intents</b></p><p>9,9 encerts i 21,8 intents per partit.</p></article>
-        <article class="stat"><h4>Punts acumulats</h4><strong>1.021</strong><p><b>63,8 punts per partit</b></p></article>
-        <article class="stat"><h4>Origen dels punts</h4><p><b>2 punts: 62%</b></p><p><b>3 punts: 22%</b></p><p><b>Tirs lliures: 15%</b></p></article>
-      </div>
-      <p class="source">Percentatges de punts aportats per cada tipus de tir, no percentatges d’encert de 2 o de 3. Els valors arrodonits de la font sumen el 99%. Mitjanes calculades sobre 16 partits.</p>
-      <div class="reading"><p><strong>Predomini dels punts de dos:</strong> aporten el 62% de l’anotació. Cal identificar amb vídeo quines accions generen aquests punts; aquesta dada no permet distingir penetracions, joc interior o tirs de mitja distància.</p><p><strong>Els triples aporten el 22% dels punts.</strong> En aquesta categoria no es registren els tirs de camp fallats: no es pot calcular el percentatge real d’encert exterior.</p><p><strong>Tirs lliures:</strong> 45% d’encert amb 21,8 intents per partit. La disciplina defensiva serà important per limitar les visites a la línia.</p></div>
-    </section>
-    <section class="analysis" aria-labelledby="shotmap-title">
-      <h3 id="shotmap-title">Carta de tir · Cistelles anotades</h3>
-      <div class="reading"><p><strong>TC%, T2% i T3%: no disponibles.</strong> Els 100% de la font són conseqüència de no registrar els tirs de camp fallats en aquesta categoria; no representen encert real. L’eFG del 109% tampoc és vàlid per analitzar l’eficiència.</p><p>La carta recull <strong>390 cistelles de camp anotades: 316 de dos i 74 triples</strong>. Aquests totals corresponen a les cistelles representades a la carta.</p><p>El <strong>45% de tirs lliures (158/348)</strong> sí que es pot interpretar: en tenim els encerts i els intents.</p></div>
-      <figure class="shotmap"><a href="assets/ceng-carta-tir-primera-fase.png" target="_blank" rel="noopener" aria-label="Ampliar la carta de tir del CENG"><img src="assets/ceng-carta-tir-primera-fase.png" alt="Carta de cistelles anotades del CENG: concentració de marques a la pintura i cistelles exteriors repartides per l’arc." loading="lazy" /></a><figcaption>Imatge facilitada per Coordinació · Primera fase. Prem la imatge per ampliar-la. Els filtres que s’hi veuen formen part de la captura.</figcaption></figure>
-      <p>Les cistelles anotades es concentren visualment a la pintura. És una referència de <strong>localització de l’anotació</strong>, no un mapa d’eficàcia ni del volum total de tirs intentats.</p>
-    </section>
-    <section class="analysis" aria-labelledby="players-title">
-      <h3 id="players-title">Jugadores · Mitjanes de la primera fase</h3>
+    </article>
+<article class="panel" aria-labelledby="players-title">
+      <h3 id="players-title">Jugadores clau</h3>
       <p class="source" id="players-help">Dades per partit disputat per cada jugadora. PJ: partits jugats; MIN: minuts; PTS: punts; T2C/T3C: cistelles de dos/triples convertits; TLC/TLI: tirs lliures convertits/intents; FC: faltes comeses; +/−: diferencial amb la jugadora a pista.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Estadístiques de jugadores, desplaçament horitzontal" aria-describedby="players-help"><table class="stats-table players-table"><caption>CENG Tallers Cardenyes · Primera fase</caption><thead><tr><th scope="col">Dorsal</th><th scope="col">Jugadora</th><th scope="col">PJ</th><th scope="col">MIN</th><th scope="col">PTS</th><th scope="col">T2C</th><th scope="col">T3C</th><th scope="col">TLC</th><th scope="col">TLI</th><th scope="col">TL%</th><th scope="col">FC</th><th scope="col">+/−</th></tr></thead><tbody><tr><td>24</td><th scope="row">ELISENDA PUBILL REY</th><td>16</td><td>27:25</td><td>18,1</td><td>6,4</td><td>0,3</td><td>4,4</td><td>8,5</td><td>52%</td><td>2,4</td><td>+3,4</td></tr>
 <tr><td>13</td><th scope="row">ANNA GABARRO LLENA</th><td>11</td><td>25:20</td><td>10,4</td><td>2,8</td><td>0,7</td><td>2,5</td><td>5,2</td><td>49%</td><td>2,8</td><td>+5,7</td></tr>
@@ -169,9 +167,28 @@
       <div class="reading"><p><strong>#24 Elisenda Pubill Rey:</strong> principal anotadora, amb 18,1 punts en 16 partits i 27:25 minuts. Converteix 6,4 cistelles de dos i llança 8,5 tirs lliures per partit (52% d’encert). Prioritat de seguiment per volum d’anotació i visites a la línia.</p>
       <p><strong>#13 Anna Gabarro Llena i #23 Clara Ros Marimon:</strong> 10,4 i 8,4 punts, respectivament, amb mostres d’11 i 8 partits. Cal confirmar-ne la disponibilitat per al nostre partit.</p>
       <p><strong>Triples convertits:</strong> #8 Annia Camats lidera amb 0,9 per partit; #11 Aida Bernaus i #5 Martina Galceran en fan 0,8. Aquestes mitjanes indiquen producció, no percentatge d’encert exterior.</p></div>
-    </section>
-    <section class="analysis" aria-labelledby="situational-title">
-      <h3 id="situational-title">Rendiment situacional · Primera fase</h3>
+    </article>
+<article class="panel half" aria-labelledby="reading-title">
+      <h3 id="reading-title">Lectura per scouting</h3>
+      <div class="reading"><p><strong>Rival amb balanç positiu fora de casa:</strong> va guanyar 5 dels 8 desplaçaments de la primera fase (62,5%), amb una diferència mitjana de +4,1 punts.</p>
+      <p>Va aconseguir més victòries fora que a casa (5 davant de 4), tot i tenir una diferència mitjana superior com a local (+7,1). El factor pista, per si sol, no permet donar-nos avantatge.</p>
+      <p>Els resultats extrems van del +50 al −22. Cal revisar els partits i els rivals per entendre aquestes diferències abans de concretar el pla tàctic.</p></div>
+      <p class="source">Vídeos i patrons de joc: pendents de dades. Aquest resum de la primera fase no és una ratxa de la fase 2.</p>
+    </article>
+<article class="panel half"><h3>Pla de partit JBF</h3><p class="source">Proposta inicial a validar amb vídeo i convocatòria.</p><div class="notes-grid"><div><h4>Objectius defensius</h4><ul><li>Preparar el marcatge d’Elisenda Pubill (#24), principal anotadora.</li><li>Protegir la pintura sense concedir faltes evitables.</li><li>Identificar Camats (#8), Bernaus (#11) i Galceran (#5) al perímetre.</li><li>Mantenir la continuïtat defensiva en el segon quart.</li></ul></div><div><h4>Objectius ofensius</h4><p>Pendents de revisar la defensa rival en vídeo; les estadístiques disponibles no identifiquen el seu sistema defensiu.</p></div><div><h4>Riscos</h4><ul><li>Infravalorar el seu balanç fora de casa (5–3).</li><li>Interpretar els 100% de tir de camp com a encert real.</li><li>Extrapolar conclusions dels tres partits ajustats.</li></ul></div></div></article>
+<article class="panel resource-panel"><h3>Vídeo i observacions del rival</h3><p class="source">Afegeix el vídeo i les observacions per compartir-los amb l’staff.</p><form id="resources" class="resource-form"><div><label for="video">Vídeo de YouTube</label><input id="video" type="url" placeholder="https://www.youtube.com/watch?..." /><a id="openVideo" target="_blank" rel="noopener" hidden>▶ Obrir vídeo</a></div><div><label for="notes">Comentaris sobre el rival</label><textarea id="notes" rows="5" placeholder="Fortaleses, patrons ofensius, defensa, jugadores clau, ajustos..."></textarea></div><div class="resource-actions"><button type="submit">Guardar observacions</button><button type="button" id="clear">Netejar</button><span id="status" role="status"></span></div></form></article>
+<article class="panel half" aria-labelledby="shooting-title">
+      <h3 id="shooting-title">Producció ofensiva</h3>
+      <div class="stat-grid">
+
+        <article class="stat"><h4>Punts acumulats</h4><strong>1.021</strong><p><b>63,8 punts per partit</b></p></article>
+        <article class="stat"><h4>Origen dels punts</h4><p><b>2 punts: 62%</b></p><p><b>3 punts: 22%</b></p><p><b>Tirs lliures: 15%</b></p></article>
+      </div>
+      <p class="source">Percentatges de punts aportats per cada tipus de tir, no percentatges d’encert de 2 o de 3. Els valors arrodonits de la font sumen el 99%. Mitjanes calculades sobre 16 partits.</p>
+      <div class="reading"><p><strong>Predomini dels punts de dos:</strong> aporten el 62% de l’anotació. Cal identificar amb vídeo quines accions generen aquests punts; aquesta dada no permet distingir penetracions, joc interior o tirs de mitja distància.</p><p><strong>Els triples aporten el 22% dels punts.</strong> En aquesta categoria no es registren els tirs de camp fallats: no es pot calcular el percentatge real d’encert exterior.</p><p><strong>Tirs lliures:</strong> 45% d’encert amb 21,8 intents per partit. La disciplina defensiva serà important per limitar les visites a la línia.</p></div>
+    </article>
+<article class="panel half" aria-labelledby="situational-title">
+      <h3 id="situational-title">Rendiment situacional</h3>
       <p class="source">Mitjanes per partit segons el context. PJ: partits jugats; V–D: victòries–derrotes; PF/PC: punts a favor/en contra; +/−: diferència mitjana.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Rendiment situacional del CENG"><table class="stats-table context-table"><thead><tr><th scope="col">Context</th><th scope="col">PJ</th><th scope="col">V–D</th><th scope="col">PF</th><th scope="col">PC</th><th scope="col">+/−</th></tr></thead><tbody><tr><th scope="row">Primera fase completa</th><td>16</td><td>9–7</td><td>63,8</td><td>58,2</td><td>+5,6</td></tr>
 <tr><th scope="row">Com a local</th><td>8</td><td>4–4</td><td>67,8</td><td>60,6</td><td>+7,1</td></tr>
@@ -182,26 +199,36 @@
 <tr><th scope="row">Partits trencats (>15)</th><td>6</td><td>4–2</td><td>63,7</td><td>49,5</td><td>+14,2</td></tr></tbody></table></div>
       <p class="source">Es mantenen les mitjanes i els diferencials de la font. L’arrodoniment pot fer que PF − PC no coincideixi exactament amb el +/− publicat. Els contextos se solapen i no s’han de sumar.</p>
       <div class="reading"><p><strong>Referència com a visitant:</strong> 59,9 punts anotats i 55,8 encaixats, amb balanç 5–3. Fora anota 7,9 punts menys i encaixa 4,8 menys que a casa; són diferències descriptives, no una mesura del ritme de joc.</p><p><strong>Victòries i derrotes:</strong> passa de 68,8 PF i 50,4 PC quan guanya a 57,4 PF i 68,1 PC quan perd. Aquestes mitjanes descriuen els resultats de la primera fase; no són llindars que garanteixin una victòria.</p><p><strong>Partits ajustats:</strong> balanç 1–2 en només 3 partits decidits per un màxim de 5 punts. Mostra petita per treure conclusions sobre la gestió dels finals.</p></div>
-    </section>
-    <section class="analysis" aria-labelledby="quarters-title">
-      <h3 id="quarters-title">Punts per quart · Primera fase</h3>
+    </article>
+<article class="panel half" aria-labelledby="quarters-title">
+      <h3 id="quarters-title">Punts per quart</h3>
       <p class="source">Mitjanes per partit. PF: punts a favor; PC: punts en contra. Diferencial calculat a partir de les mitjanes arrodonides.</p>
       <table class="stats-table quarter-table"><thead><tr><th scope="col">Quart</th><th scope="col">PF</th><th scope="col">PC</th><th scope="col">PF − PC</th></tr></thead><tbody><tr><th scope="row">P1</th><td><span class="metric-bar"><span class="metric-fill for" style="width:71%"></span><b>14,2</b></span></td><td><span class="metric-bar"><span class="metric-fill against" style="width:63.5%"></span><b>12,7</b></span></td><td>+1,5</td></tr><tr><th scope="row">P2</th><td><span class="metric-bar"><span class="metric-fill for" style="width:89%"></span><b>17,8</b></span></td><td><span class="metric-bar"><span class="metric-fill against" style="width:71.50000000000001%"></span><b>14,3</b></span></td><td>+3,5</td></tr><tr><th scope="row">P3</th><td><span class="metric-bar"><span class="metric-fill for" style="width:81.5%"></span><b>16,3</b></span></td><td><span class="metric-bar"><span class="metric-fill against" style="width:78%"></span><b>15,6</b></span></td><td>+0,7</td></tr><tr><th scope="row">P4</th><td><span class="metric-bar"><span class="metric-fill for" style="width:78%"></span><b>15,6</b></span></td><td><span class="metric-bar"><span class="metric-fill against" style="width:78%"></span><b>15,6</b></span></td><td>0,0</td></tr></tbody></table>
       <div class="reading"><p><strong>Segon quart:</strong> 17,8 PF i 14,3 PC (+3,5), el millor diferencial mitjà i el tram amb més anotació. Cal mantenir la continuïtat defensiva durant aquest període.</p><p>El primer quart presenta +1,5 i el tercer +0,7. El quart període queda igualat, amb 15,6 PF i 15,6 PC. Són mitjanes del conjunt de partits, no una seqüència que es repeteixi necessàriament cada dia.</p></div>
-    </section>
-    <section class="analysis" aria-labelledby="margins-title">
-      <h3 id="margins-title">Marges de partit · 16 resultats</h3>
+    </article>
+<article class="panel half" aria-labelledby="margins-title">
+      <h3 id="margins-title">Marges de partit</h3>
       <table class="stats-table margin-table"><thead><tr><th scope="col">Resultat i marge en punts</th><th scope="col">Partits</th></tr></thead><tbody><tr><th scope="row">Derrota >15</th><td><span class="metric-bar"><span class="metric-fill against" style="width:50%"></span><b>2</b></span></td></tr><tr><th scope="row">Derrota 6–15</th><td><span class="metric-bar"><span class="metric-fill against" style="width:75%"></span><b>3</b></span></td></tr><tr><th scope="row">Derrota 1–5</th><td><span class="metric-bar"><span class="metric-fill against" style="width:50%"></span><b>2</b></span></td></tr><tr><th scope="row">Victòria 1–5</th><td><span class="metric-bar"><span class="metric-fill for" style="width:25%"></span><b>1</b></span></td></tr><tr><th scope="row">Victòria 6–15</th><td><span class="metric-bar"><span class="metric-fill for" style="width:100%"></span><b>4</b></span></td></tr><tr><th scope="row">Victòria >15</th><td><span class="metric-bar"><span class="metric-fill for" style="width:100%"></span><b>4</b></span></td></tr></tbody></table>
       <div class="reading"><p><strong>9 victòries i 7 derrotes:</strong> 8 de les 9 victòries són per 6 punts o més; 4 superen els 15 punts. De les 7 derrotes, 2 són per més de 15 punts.</p><p>En marges d’1 a 5 punts hi ha 1 victòria i 2 derrotes, coherent amb el balanç dels 3 partits ajustats de la taula situacional.</p></div>
-    </section>
-    <section class="analysis" aria-labelledby="reading-title">
-      <h3 id="reading-title">Lectura per al nostre partit</h3>
-      <div class="reading"><p><strong>Rival amb balanç positiu fora de casa:</strong> va guanyar 5 dels 8 desplaçaments de la primera fase (62,5%), amb una diferència mitjana de +4,1 punts.</p>
-      <p>Va aconseguir més victòries fora que a casa (5 davant de 4), tot i tenir una diferència mitjana superior com a local (+7,1). El factor pista, per si sol, no permet donar-nos avantatge.</p>
-      <p>Els resultats extrems van del +50 al −22. Cal revisar els partits i els rivals per entendre aquestes diferències abans de concretar el pla tàctic.</p></div>
-      <p class="source">Vídeos i patrons de joc: pendents de dades. Aquest resum de la primera fase no és una ratxa de la fase 2.</p>
+    </article>
+<article class="panel half"><h3>Comparativa directa CENG vs JBF</h3><p class="source">Pendent de dades del JBF sobre un període comparable. No es barregen estadístiques de fases o mostres diferents.</p></article>
+<article class="panel half"><h3>Tir lliure</h3><p class="source">Dada fiable perquè sí que es registren els intents.</p><article class="stat"><h4>Tirs lliures</h4><strong>45%</strong><p><b>158 encerts / 348 intents</b></p><p>9,9 encerts i 21,8 intents per partit.</p></article></article>
+<article class="panel" aria-labelledby="shotmap-title">
+      <h3 id="shotmap-title">Carta de tir · Cistelles anotades</h3>
+      <div class="reading"><p><strong>TC%, T2% i T3%: no disponibles.</strong> Els 100% de la font són conseqüència de no registrar els tirs de camp fallats en aquesta categoria; no representen encert real. L’eFG del 109% tampoc és vàlid per analitzar l’eficiència.</p><p>La carta recull <strong>390 cistelles de camp anotades: 316 de dos i 74 triples</strong>. Aquests totals corresponen a les cistelles representades a la carta.</p><p>El <strong>45% de tirs lliures (158/348)</strong> sí que es pot interpretar: en tenim els encerts i els intents.</p></div>
+      <figure class="shotmap"><a href="assets/ceng-carta-tir-primera-fase.png" target="_blank" rel="noopener" aria-label="Ampliar la carta de tir del CENG"><img src="assets/ceng-carta-tir-primera-fase.png" alt="Carta de cistelles anotades del CENG: concentració de marques a la pintura i cistelles exteriors repartides per l’arc." loading="lazy" /></a><figcaption>Imatge facilitada per Coordinació · Primera fase. Prem la imatge per ampliar-la. Els filtres que s’hi veuen formen part de la captura.</figcaption></figure>
+      <p>Les cistelles anotades es concentren visualment a la pintura. És una referència de <strong>localització de l’anotació</strong>, no un mapa d’eficàcia ni del volum total de tirs intentats.</p>
+    </article>
     </section>
   </main>
   <footer>CB Sant Josep de Badalona · Temporada 26-27</footer>
+<script>
+    const BASE='https://coord-fa09e-default-rtdb.europe-west1.firebasedatabase.app',PATH='scoutingResources/season-26-27/jbf/ceng-tallers-cardenyes';
+    const video=document.querySelector('#video'),notes=document.querySelector('#notes'),status=document.querySelector('#status'),openVideo=document.querySelector('#openVideo');
+    const url=path=>BASE+'/'+path.split('/').map(encodeURIComponent).join('/')+'.json';
+    function syncVideo(){try{const value=new URL(video.value.trim());openVideo.hidden=!/^https?:$/.test(value.protocol);openVideo.href=value.href}catch(error){openVideo.hidden=true}}
+    async function load(){status.textContent='Carregant observacions compartides…';try{const response=await fetch(url(PATH));if(!response.ok)throw new Error('load');const saved=await response.json()||{};video.value=saved.videoUrl||'';notes.value=saved.notes||'';syncVideo();status.textContent=saved.updatedAt?'Observacions compartides actualitzades.':'Encara no hi ha observacions compartides.'}catch(error){status.textContent='No s’han pogut carregar les observacions compartides.'}}
+    video.oninput=syncVideo;document.querySelector('#resources').onsubmit=async event=>{event.preventDefault();status.textContent='Guardant observacions compartides…';try{const response=await fetch(url(PATH),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoUrl:video.value.trim(),notes:notes.value.trim(),updatedAt:new Date().toISOString()})});if(!response.ok)throw new Error('save');status.textContent='Observacions guardades i compartides amb l’staff.';syncVideo()}catch(error){status.textContent='No s’han pogut guardar les observacions compartides.'}};document.querySelector('#clear').onclick=async()=>{try{const response=await fetch(url(PATH),{method:'DELETE'});if(!response.ok)throw new Error('delete');video.value=notes.value='';syncVideo();status.textContent='Observacions compartides eliminades.'}catch(error){status.textContent='No s’han pogut eliminar les observacions compartides.'}};load();
+  </script>
 </body>
 </html>

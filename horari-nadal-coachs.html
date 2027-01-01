@@ -18,7 +18,7 @@
   <header><img class="logo" src="assets/santpep-logo.png" alt="Escut CB Sant Josep"><div><h1><span>CB Sant Josep de Badalona</span>Horaris definitius de Nadal</h1><p>Entrenaments confirmats · 21 de desembre de 2026 – 8 de gener de 2027</p></div></header>
   <main>
     <div class="intro"><div><h2>Assignacions d'entrenament</h2><p>Consulta l'equip, la instal·lació i l'hora de cada sessió.</p></div><span id="updated" class="updated"></span></div>
-    <div class="filters"><nav class="week-tabs" aria-label="Vista per setmana"><button type="button" class="active" data-week="">Totes les setmanes</button><button type="button" data-week="w1">Setmana 1 · 21/12 – 27/12</button><button type="button" data-week="w2">Setmana 2 · 28/12 – 03/01</button><button type="button" data-week="w3">Setmana 3 · 04/01 – 10/01</button></nav><label for="team-filter">Equip</label><select id="team-filter"><option value="">Tots els equips</option></select><label class="available-filter"><input id="available-filter" type="checkbox"> Només pistes disponibles</label></div>
+    <div class="filters"><nav class="week-tabs" aria-label="Vista per setmana"><button type="button" data-week="">Totes les setmanes</button><button type="button" data-week="w1">Setmana 1 · 21/12 – 27/12</button><button type="button" data-week="w2">Setmana 2 · 28/12 – 03/01</button><button type="button" class="active" data-week="w3">Setmana 3 · 04/01 – 10/01</button></nav><label for="team-filter">Equip</label><select id="team-filter"><option value="">Tots els equips</option></select><label class="available-filter"><input id="available-filter" type="checkbox"> Només pistes disponibles</label></div>
     <div id="schedule" class="loading">Carregant els horaris definitius…</div>
     <p class="footer">CB Sant Josep de Badalona</p>
   </main>
@@ -34,7 +34,7 @@
     const PARTIAL_CLOSED_DAYS={'24/12':'🎄 Nadal · instal·lació tancada per la tarda','31/12':'Any Nou · instal·lació tancada per la tarda','05/01':'👑 Reis Mags d’Orient · instal·lació tancada per la tarda'};
     const DISPLAY_TEAM_OVERRIDES={'28/12':{CAM:'IF'},'30/12':{CAM:'IF'}};
     const scheduleEl=document.getElementById('schedule'),weekButtons=[...document.querySelectorAll('[data-week]')],teamFilter=document.getElementById('team-filter'),availableFilter=document.getElementById('available-filter'),updatedEl=document.getElementById('updated');
-    let rows=[],activeWeek='';
+    let rows=[],activeWeek='w3';
     function dateFor(id){const [day,month]=id.split('/').map(Number);return new Date(Date.UTC(month===1?2027:2026,month-1,day));}
     function weekForDate(id){const date=dateFor(id).getTime();if(date<=Date.UTC(2026,11,27))return 'w1';if(date<=Date.UTC(2027,0,3))return 'w2';return 'w3';}
     function labelForDate(id){const date=dateFor(id);return DAY_NAMES[date.getUTCDay()]+' '+date.getUTCDate()+' de '+MONTHS[date.getUTCMonth()];}
